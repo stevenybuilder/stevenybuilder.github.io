@@ -30,6 +30,11 @@ xp = [
                   "Re-architected the API layer of a 100K-user financial product, eliminating 99% of customer-visible errors (Experian Excellence Award)."],
          links=[("Experian in Google Gemini", "https://www.experianplc.com/newsroom/press-releases/2026/experian-becomes-first-personal-finance-app-integrated-with-goog"),
                 ("VentureBeat", "https://venturebeat.com/business/experian-becomes-first-personal-finance-app-integrated-with-google-gemini")]),
+    dict(org="Databricks", date="Apr 2026 – Oct 2026", loc="New York, NY",
+         role="Product Advisory Board Member", tag="",
+         short="Led discussions with top industry partners in New York.",
+         bullets=["Led discussions with top industry partners in New York."],
+         links=[("Databricks", "https://www.databricks.com/")]),
     dict(org="World Mechanics", date="Sep 2026", loc="",
          role="V-JEPA 2 research, commissioned by Sonia Joseph", tag="Mila PhD, Meta FAIR Research Scientist",
          short="Reproduced Meta FAIR’s Interpreting Physics in Video World Models paper on V-JEPA 2 in ~35 hours, then extended it from reading physical variables to steering them.",
@@ -73,7 +78,6 @@ papers = [
          links=[("NeurIPS", "https://neurips.cc/virtual/2026/workshop/137572")]),
 ]
 awards = [
-    dict(org="Databricks", date="", role="Product Advisory Board Member", tag="", short="", links=[]),
     dict(org="Intuit AI/ML Hackathon", date="Jun 2026", role="2nd place", tag="NY Tech Week",
          short="Second place in a competition scored solely on model performance, against PhD students and ML researchers.",
          links=[]),
@@ -135,14 +139,14 @@ def lst(rows):
 home = ('<main id="main" class="home">'
         + room("01", "Experience", lst(map(xp_home, xp)) + '<a class="text-link more" href="/work/">More →</a>')
         + room("02", "Research", lst(map(paper_row, papers)))
-        + room("03", "Honors", lst(map(xp_home, awards)))
+        + room("03", "Awards", lst(map(xp_home, awards)))
         + room("04", "Writing", lst(map(post_row, posts)))
         + "</main>")
 work = ('<main id="main" class="simple-page"><h1>Work</h1>'
         + room("00", "Education", lst(
             f'<div class="xp-row"><span class="xp-org">{o}</span><p class="xp-desc">{l}</p></div>' for o, l in edu))
         + room("01", "Experience", lst(map(xp_work, xp)))
-        + room("02", "Honors", lst(map(xp_home, awards)))
+        + room("02", "Awards", lst(map(xp_home, awards)))
         + "</main>")
 research = ('<main id="main" class="simple-page"><h1>Research</h1>' + lst(map(paper_row, papers)) + "</main>")
 writing = ('<main id="main" class="simple-page"><h1>Writing</h1>' + lst(map(post_row, posts)) + "</main>")
