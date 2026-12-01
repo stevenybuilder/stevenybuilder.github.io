@@ -30,6 +30,12 @@ xp = [
                   "Re-architected the API layer of a 100K-user financial product, eliminating 99% of customer-visible errors (Experian Excellence Award)."],
          links=[("Experian in Google Gemini", "https://www.experianplc.com/newsroom/press-releases/2026/experian-becomes-first-personal-finance-app-integrated-with-goog"),
                 ("VentureBeat", "https://venturebeat.com/business/experian-becomes-first-personal-finance-app-integrated-with-google-gemini")]),
+    dict(org="World Mechanics", date="Sep 2026", loc="",
+         role="V-JEPA 2 research, commissioned by Sonia Joseph", tag="Mila PhD, Meta FAIR Research Scientist",
+         short="Reproduced Meta FAIR’s Interpreting Physics in Video World Models paper on V-JEPA 2 in ~35 hours, then extended it from reading physical variables to steering them.",
+         bullets=["Reproduced Meta FAIR’s Interpreting Physics in Video World Models paper on V-JEPA 2 in ~35 hours and extended it from reading physical variables to steering them, scoring each edit by whether the model’s own predictor changes its forecast.",
+                  "Showed that motion direction is decodable from every patch early in the encoder but edits there are undone before the predictor uses them; only late edits, or mid-layer edits on the moving object’s own tokens, change the forecast (best late edit: 11.3° from target vs. 92.1° unedited)."],
+         links=[("Meta FAIR paper", "https://arxiv.org/abs/2602.07050"), ("Code", GH + "/jepa_physics")]),
     dict(org="Anthropic", date="Jul 2026", loc="",
          role="Claude for Life Sciences Hackathon", tag="selected from 6,000+ applicants",
          short="Alzheimer’s signal in MRI from a brain foundation model pretrained on 1.5M+ scans. Built with MD and PhD students and Gladstone Institutes.",
@@ -67,8 +73,9 @@ papers = [
          links=[("NeurIPS", "https://neurips.cc/virtual/2026/workshop/137572")]),
 ]
 awards = [
+    dict(org="Databricks", date="", role="Product Advisory Board Member", tag="", short="", links=[]),
     dict(org="Intuit AI/ML Hackathon", date="Jun 2026", role="2nd place", tag="NY Tech Week",
-         short="Calibrated underwriting model with 90% uncertainty intervals and counterfactual default predictions for 13,306 applicants, ranked on hidden-test performance against PhD and ML research teams.",
+         short="Second place in a competition scored solely on model performance, against PhD students and ML researchers.",
          links=[]),
     dict(org="Google DeepMind Hackathon", date="Mar 2026", role="Best Use of DigitalOcean", tag="San Francisco",
          short="Multimodal meeting agent on Gemini that sees, hears and acts, with four specialist agents and cross-meeting memory.",
@@ -128,14 +135,14 @@ def lst(rows):
 home = ('<main id="main" class="home">'
         + room("01", "Experience", lst(map(xp_home, xp)) + '<a class="text-link more" href="/work/">More →</a>')
         + room("02", "Research", lst(map(paper_row, papers)))
-        + room("03", "Awards", lst(map(xp_home, awards)))
+        + room("03", "Honors", lst(map(xp_home, awards)))
         + room("04", "Writing", lst(map(post_row, posts)))
         + "</main>")
 work = ('<main id="main" class="simple-page"><h1>Work</h1>'
         + room("00", "Education", lst(
             f'<div class="xp-row"><span class="xp-org">{o}</span><p class="xp-desc">{l}</p></div>' for o, l in edu))
         + room("01", "Experience", lst(map(xp_work, xp)))
-        + room("02", "Awards", lst(map(xp_home, awards)))
+        + room("02", "Honors", lst(map(xp_home, awards)))
         + "</main>")
 research = ('<main id="main" class="simple-page"><h1>Research</h1>' + lst(map(paper_row, papers)) + "</main>")
 writing = ('<main id="main" class="simple-page"><h1>Writing</h1>' + lst(map(post_row, posts)) + "</main>")
