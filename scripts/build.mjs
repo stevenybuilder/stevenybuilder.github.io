@@ -88,29 +88,32 @@ const GH='https://github.com/stevenybuilder';
 const xp=[
  {org:'Stanford University',date:'Oct 2026 – Present',loc:'Stanford, CA',role:'Section Leader & Teaching Assistant, Probability for AI',tag:'selected from 2,700+ applicants',
   short:'Teaching the probability and statistics behind modern AI in a 10,000-student course. Supervised by <u>Chris Piech</u>.',
-  bullets:['Selected from 2,700+ applicants for the teaching team of Stanford’s first open offering of Probability for AI (10,000 students). Supervised by <u>Chris Piech</u>.','Teach probability, statistics and the math behind Transformer models to a section of 15 in weekly live sessions.']},
- {org:'Anthropic',date:'Jul 2026',loc:'',role:'Life Sciences Hackathon',tag:'selected from 6,000+ applicants',
+  bullets:['Selected from 2,700+ applicants for the teaching team of Stanford’s first open offering of Probability for AI (10,000 students). Supervised by <u>Chris Piech</u>.','Teach probability, statistics and the math behind Transformer models to a section of 15 in weekly live sessions.'],
+  links:[['Stanford Daily','https://stanforddaily.com/2026/09/28/creators-of-code-in-place-champion-human-connection-in-two-new-courses/']]},
+ {org:'Anthropic',date:'Jul 2026',loc:'',role:'Claude for Life Sciences Hackathon',tag:'selected from 6,000+ applicants',
   short:'Alzheimer’s signal in MRI from a brain foundation model pretrained on 1.5M+ scans. Built with MD and PhD students and Gladstone Institutes.',
   bullets:['Built a pipeline on Neuro-JEPA, a self-supervised 3D vision transformer pretrained on 1.5M+ brain scans, training probes on its frozen embeddings to find Alzheimer’s signal across 1,787 MRIs. Worked alongside MD and PhD students and Gladstone Institutes.','Found the embeddings read the scanner as easily as the disease (field strength at AUC 0.99); restricted to 3T scans and added site-disjoint evaluation across 61 sites and label-blind ComBat harmonization.'],
   links:[['Code',GH+'/NeuroAD']]},
  {org:'Experian',date:'Oct 2021 – Oct 2026',loc:'New York, NY',role:'Technical Product Manager, AI & Data Products',tag:'1st of 91 teams, Global AI Hackathon',
-  short:'Built the winning agentic financial autopilot on data from 8.4M consumers, and the evaluation harness for Experian’s first AI dispute assistant (7M+ consumers).',
+  links:[['Experian in Google Gemini','https://www.experianplc.com/newsroom/press-releases/2026/experian-becomes-first-personal-finance-app-integrated-with-goog'],['VentureBeat','https://venturebeat.com/business/experian-becomes-first-personal-finance-app-integrated-with-google-gemini']],
+  short:'Built the winning agentic financial autopilot on data from 8.4M consumers, and led the engineering behind Experian’s launch inside Google Gemini.',
   bullets:['Engineered the 1st-place entry of 91 teams in Experian’s Global AI Hackathon: XGBoost models on connected-bank and credit data for an 8.4M-consumer segment, served through a memory-augmented LLM agent. Presented to the Global CEO and C-suite.','Designed and built the evaluation harness for Experian’s first AI dispute assistant (7M+ consumers): golden datasets, automated regression tests, and open-source vision LLM (Gemma) OCR intake.','Developed a Python LLM agent that triages data-breach reports end to end, cutting response time from about 5 days to hours; adopted by executives across business units.','Led 3 engineering teams building the MCP servers for Experian’s Google Gemini integration; built the prototypes that secured the partnership.','Re-architected the API layer of a 100K-user financial product, eliminating 99% of customer-visible errors (Experian Excellence Award).']},
  {org:'UC Irvine Center for the Neurobiology of Learning and Memory',date:'Jun 2017 – Mar 2020',loc:'Irvine, CA',role:'Student Researcher, Stark Lab',tag:'',
   short:'GPU-parallelized deep learning and computer vision pipelines in CUDA over terabytes of fMRI scans. Mentored by <u>Craig Stark</u>.',
   bullets:['Built deep learning and computer vision pipelines in Python and CUDA, GPU-parallelized for high-performance computing, extracting denoised, low-dimensional neural representations from terabytes of fMRI scans. Mentored by <u>Craig Stark</u>.','Modeled hippocampal activations during spatial navigation with latent factor models and Bayesian statistics to infer neural dynamics from noisy, temporally lagged BOLD signals.','Led and trained a research team of 5 undergraduate and visiting master’s students.'],
-  links:[['Lab Page','https://faculty.sites.uci.edu/starklab/']]},
+  links:[['Lab Page','https://faculty.sites.uci.edu/starklab/'],['Vsauce: Your Brain on Tech','https://youtu.be/1RHsAUyFCAM']]},
  {org:'U.S. Department of Commerce',date:'Jun 2019 – Aug 2019',loc:'Alexandria, VA',role:'Office of the Chief Economist Intern',tag:'USPTO',
-  short:'Co-authored a 60+ page economics report delivered to the U.S. Congress, analyzing data on inventors from 6,000+ companies.',
-  bullets:['Co-authored a 60+ page economics report, commissioned by and delivered to the U.S. Congress, with 4 staff economists, analyzing data on inventors from 6,000+ companies.']},
+  short:'Co-authored the SUCCESS Act report delivered to the U.S. Congress, analyzing data on inventors from 6,000+ companies.',
+  bullets:['Co-authored the 60+ page SUCCESS Act report, commissioned by and delivered to the U.S. Congress, with 4 staff economists, analyzing data on inventors from 6,000+ companies.'],
+  links:[['Report to Congress','https://www.uspto.gov/sites/default/files/documents/USPTOSuccessAct.pdf']]},
 ];
 const edu=[
  {org:'University of California, San Diego and Los Angeles',line:'Computer Science and Mathematics · GPA 4.0'},
  {org:'University of California, Irvine',line:'Phi Beta Kappa, elected as a junior (top 1%) · Graduate statistics, data science and Python courses with PhD students'},
 ];
 const papers=[
- {title:'MemJEPA: Learning What a Latent World-Model Planner Must Remember',date:'Nov 2026',venue:'CoRL 2026 Workshop on Memory for Robot Foundation Models'},
- {title:'Second-Read Divergence: Context Reuse in JEPA-WM',date:'Dec 2026',venue:'NeurIPS 2026 Workshop on Long-Context Foundation Models'},
+ {title:'MemJEPA: Learning What a Latent World-Model Planner Must Remember',date:'Nov 2026',venue:'CoRL 2026 Workshop on Memory for Robot Foundation Models',links:[['Paper','https://corl2026-memory.github.io/papers/051.pdf'],['Accepted Papers','https://corl2026-memory.github.io/papers.html']]},
+ {title:'Second-Read Divergence: Context Reuse in JEPA-WM',date:'Dec 2026',venue:'NeurIPS 2026 Workshop on Long-Context Foundation Models',links:[['Workshop','https://neurips.cc/virtual/2026/workshop/137572']]},
 ];
 const posts=[
  {title:postTitle,date:'September 5, 2026',href:'/pick-it-up/'},
@@ -120,7 +123,7 @@ const linkRow=l=>l&&l.length?`<p class="xp-links">${l.map(([t,u])=>`<a href="${u
 const roleLine=x=>`<p class="xp-role">${x.role}${x.tag?`<span class="xp-tag"> · ${x.tag}</span>`:''}</p>`;
 const xpHome=x=>`<div class="xp-row"><div class="xp-top"><span class="xp-org">${x.org}</span><span class="xp-date">${x.date}</span></div>${roleLine(x)}<p class="xp-desc">${x.short}</p>${linkRow(x.links)}</div>`;
 const xpWork=x=>`<div class="xp-row"><div class="xp-top"><span class="xp-org">${x.org}</span><span class="xp-date">${x.date}</span></div><div class="xp-top">${roleLine(x)}<span class="xp-date">${x.loc}</span></div><ul class="xp-bullets">${x.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>${linkRow(x.links)}</div>`;
-const paperRow=p=>`<div class="xp-row"><div class="xp-top"><span class="xp-org">${p.title}</span><span class="xp-date">${p.date}</span></div><p class="xp-role">${p.venue}</p><p class="xp-desc"><u>Steven Yang</u></p></div>`;
+const paperRow=p=>`<div class="xp-row"><div class="xp-top"><span class="xp-org">${p.title}</span><span class="xp-date">${p.date}</span></div><p class="xp-role">${p.venue}</p><p class="xp-desc"><u>Steven Yang</u></p>${linkRow(p.links)}</div>`;
 const postRow=p=>`<a class="xp-row post-row" href="${p.href}"><span>${p.title}</span><span class="xp-date">${p.date}</span></a>`;
 const room=(n,title,body)=>`<section class="room"><p class="eyebrow">${n}</p><h2>${title}</h2>${body}</section>`;
 out('index.html',page('Steven Yang','Steven Yang: world models, robot learning and interpretability.',`<main id="main" class="home">${room('01','Experience',`<div class="xp-list">${xp.map(xpHome).join('')}</div><a class="text-link more" href="/work/">More →</a>`)}${room('02','Research',`<div class="xp-list">${papers.map(paperRow).join('')}</div>`)}${room('03','Writing',`<div class="xp-list">${posts.map(postRow).join('')}</div>`)}</main>`,'','home'));
