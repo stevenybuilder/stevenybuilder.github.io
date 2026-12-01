@@ -44,6 +44,7 @@ xp = [
                   "Mentored by <u>Craig Stark</u>, whose PhD advisor James McClelland led the PDP group with David Rumelhart, co-author of the backpropagation paper with Geoffrey Hinton.",
                   "Led and trained a research team of 5 undergraduate and visiting master’s students."],
          links=[("Lab Page", "https://faculty.sites.uci.edu/starklab/"),
+                ("Brain Research (2026)", "https://doi.org/10.1016/j.brainres.2026.150637"),
                 ("Backpropagation (Rumelhart, Hinton & Williams)", "https://www.nature.com/articles/323533a0"),
                 ("Vsauce: Your Brain on Tech", "https://youtu.be/1RHsAUyFCAM")]),
     dict(org="U.S. Department of Commerce", date="Jun 2019 – Aug 2019", loc="Alexandria, VA",
