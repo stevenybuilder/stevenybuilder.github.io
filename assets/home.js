@@ -1,6 +1,6 @@
 // @ts-check
 'use strict';
-/* Home page only: the work-by-field map, its seahorse guide, topic highlighting, and timeline dots. */
+/* Home page only: the work-by-field map, its rover guide, topic highlighting, and timeline dots. */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const main = document.querySelector('main.home');
@@ -26,7 +26,7 @@
     const n = document.createElement(tag); n.textContent = s || ''; return n;
   };
 
-  /* ---- the seahorse swims to a column, in the map and in the docked mini map ---- */
+  /* ---- the rover drives to a column, in the map and in the docked mini map ---- */
   /** @param {HTMLElement|null} host @param {string|null} col */
   function swim(host, col) {
     if (!host || col === null) return;
@@ -35,7 +35,11 @@
     if (!fish || !cell) return;
     const x = Math.round(cell.offsetLeft + cell.offsetWidth / 2 - fish.offsetWidth / 2);
     const was = Number(fish.dataset.x || x);
-    if (x !== was) fish.classList.toggle('left', x < was);
+    if (x !== was) {
+      fish.classList.toggle('left', x < was);
+      fish.classList.add('moving');
+      setTimeout(() => fish.classList.remove('moving'), 750);
+    }
     fish.dataset.x = String(x);
     fish.style.transform = `translateX(${x}px)`;
   }
@@ -107,7 +111,7 @@
     });
   }
 
-  /* ---- rows fade in; the row being read fills its dot and calls the seahorse over ---- */
+  /* ---- rows fade in; the row being read fills its dot and calls the rover over ---- */
   // only rows that start below the fold fade in, so nothing is ever hidden without this script
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {

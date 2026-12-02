@@ -176,7 +176,15 @@ INFO = {x["org"]: (x["org"], f'{x["date"]} · {x["role"]}', x["short"]) for x in
 INFO.update({p["conf"]: (p["conf"], f'{p["date"]} · {p["venue"]}', p["title"]) for p in papers})
 INFO.update({p[0]: (p[0], p[1], "Does pi0.5, a vision-language-action robot policy, have an editable instruction-following circuit? "
                     "Research report and code.") for p in posts})
-SWIMMER = ('<span class="swimmer" aria-hidden="true"><img src="/assets/hippocampus.webp" alt="" width="30" height="30"></span>')
+SWIMMER = ('<span class="swimmer" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28">'
+           '<rect x="13" y="4" width="6" height="5" rx="1.5" fill="#303632"/>'
+           '<rect x="5" y="8" width="22" height="14" rx="5" fill="#303632"/>'
+           '<rect x="9" y="12.5" width="14" height="5" rx="2.5" fill="#fff"/>'
+           '<circle class="eye" cx="19.5" cy="15" r="1.7" fill="#24796c"/>'
+           '<g class="wheel"><circle cx="9.5" cy="26" r="4" fill="#fff" stroke="#303632" stroke-width="2"/>'
+           '<path d="M9.5 23v6" stroke="#303632" stroke-width="1.4"/></g>'
+           '<g class="wheel"><circle cx="22.5" cy="26" r="4" fill="#fff" stroke="#303632" stroke-width="2"/>'
+           '<path d="M22.5 23v6" stroke="#303632" stroke-width="1.4"/></g></svg></span>')
 
 
 def map_cols():
@@ -191,7 +199,7 @@ def map_cols():
 
 def build_map():
     cols = map_cols()
-    tmpl = "150px " + " ".join("12px" if c is None else "30px" for c in cols)
+    tmpl = "132px " + " ".join("16px" if c is None else "22px" for c in cols)
     h = [f'<div class="map-grid" style="grid-template-columns:{tmpl}"><span></span>']
     i = 0
     for c in cols:
@@ -243,9 +251,7 @@ MINI, MINI_COLS = build_mini()
 MINI = MINI.replace('<div class="mini-grid">', '<div class="mini-grid" style="grid-template-columns:'
                     + " ".join("5px" if c is None else "8px" for c in map_cols()) + '">')
 hero = ('<section class="hero"><div class="map">' + build_map()
-        + '<p class="map-read" aria-live="polite"><b>What I have worked on, by field.</b><span>Each column is a place or a paper, '
-        'each row a field. Dark squares were the core of the work, light ones were used along the way. '
-        'Hover a square, or click it to jump there.</span></p></div>'
+        + '</div>'
         '<div class="threads" role="group" aria-label="Highlight a topic"><span>highlight</span>'
         + "".join(f'<button type="button" data-t="{k}" aria-pressed="false">{v}</button>' for k, v in THREADS)
         + '</div></section>' + MINI)

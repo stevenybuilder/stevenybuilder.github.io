@@ -22,10 +22,10 @@ for (const [name, w, h] of [['desktop', 1440, 900], ['laptop', 1024, 768], ['mob
     // hover a filled square: its column lights up, the readout names it, the seahorse swims over
     const cell = page.locator('.map .cell.l2[data-c="3"]').first();
     await cell.hover(); await page.waitForTimeout(900);
-    const read = await page.locator('.map-read b').textContent();
-    if (read !== 'World Mechanics') problems.push(`${name}: readout says "${read}"`);
+    const lit = await page.locator('.home .xp-row.hit').getAttribute('id');
+    if (lit !== 'r-world-mechanics') problems.push(`${name}: hovering a column highlighted row "${lit}"`);
     const fish = await page.locator('.map .swimmer').boundingBox(), cb = await cell.boundingBox();
-    if (Math.abs((fish.x + fish.width / 2) - (cb.x + cb.width / 2)) > 3) problems.push(`${name}: seahorse not under the hovered column`);
+    if (Math.abs((fish.x + fish.width / 2) - (cb.x + cb.width / 2)) > 3) problems.push(`${name}: robot not under the hovered column`);
     await page.screenshot({ path: `${out}/${name}_2_column.png`, clip: { x: 0, y: 0, width: w, height: 640 } });
     await page.locator('.tlabel[data-t="wm"]').hover(); await page.waitForTimeout(500);
     const hits = await page.locator('.home .xp-row.hit').count();
