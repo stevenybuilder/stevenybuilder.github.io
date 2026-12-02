@@ -71,10 +71,10 @@ edu = [
 ]
 papers = [
     dict(title="MemJEPA: Learning What a Latent World-Model Planner Must Remember", date="Nov 2026",
-         venue="CoRL 2026 Workshop on Memory for Robot Foundation Models",
+         conf="CoRL 2026", venue="Workshop on Memory for Robot Foundation Models",
          links=[("CoRL", "https://corl2026-memory.github.io/papers.html")]),
     dict(title="Second-Read Divergence: Context Reuse in JEPA-WM", date="Dec 2026",
-         venue="NeurIPS 2026 Workshop on Long-Context Foundation Models",
+         conf="NeurIPS 2026", venue="Workshop on Long-Context Foundation Models",
          links=[("NeurIPS", "https://neurips.cc/virtual/2026/workshop/137572")]),
 ]
 awards = [
@@ -119,9 +119,9 @@ def xp_work(x):
 
 
 def paper_row(p):
-    return (f'<div class="xp-row"><div class="xp-top"><span class="xp-org">{p["title"]}</span>'
-            f'<span class="xp-date">{p["date"]}</span></div><p class="xp-role">{p["venue"]}</p>'
-            f'<p class="xp-desc"><u>Steven Yang</u></p>{link_row(p["links"])}</div>')
+    return (f'<div class="xp-row"><div class="xp-top"><span class="xp-org">{p["conf"]}</span>'
+            f'<span class="xp-date">{p["date"]}</span></div><p class="xp-role">{p["title"]}</p>'
+            f'<p class="xp-desc">{p["venue"]} · <u>Steven Yang</u></p>{link_row(p["links"])}</div>')
 
 
 def post_row(p):
