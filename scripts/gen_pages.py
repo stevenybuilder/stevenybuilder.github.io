@@ -176,15 +176,19 @@ INFO = {x["org"]: (x["org"], f'{x["date"]} · {x["role"]}', x["short"]) for x in
 INFO.update({p["conf"]: (p["conf"], f'{p["date"]} · {p["venue"]}', p["title"]) for p in papers})
 INFO.update({p[0]: (p[0], p[1], "Does pi0.5, a vision-language-action robot policy, have an editable instruction-following circuit? "
                     "Research report and code.") for p in posts})
-SWIMMER = ('<span class="swimmer" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28">'
-           '<rect x="13" y="4" width="6" height="5" rx="1.5" fill="#303632"/>'
-           '<rect x="5" y="8" width="22" height="14" rx="5" fill="#303632"/>'
-           '<rect x="9" y="12.5" width="14" height="5" rx="2.5" fill="#fff"/>'
-           '<circle class="eye" cx="19.5" cy="15" r="1.7" fill="#24796c"/>'
-           '<g class="wheel"><circle cx="9.5" cy="26" r="4" fill="#fff" stroke="#303632" stroke-width="2"/>'
-           '<path d="M9.5 23v6" stroke="#303632" stroke-width="1.4"/></g>'
-           '<g class="wheel"><circle cx="22.5" cy="26" r="4" fill="#fff" stroke="#303632" stroke-width="2"/>'
-           '<path d="M22.5 23v6" stroke="#303632" stroke-width="1.4"/></g></svg></span>')
+ROBOT = ('<svg viewBox="0 0 64 64" aria-hidden="true">'
+         '<ellipse cx="32" cy="60.5" rx="21" ry="2.2" fill="#000" opacity=".07"/>'
+         '<rect x="28" y="6" width="8" height="9" rx="2.5" fill="#303632"/>'
+         '<rect x="13" y="13" width="38" height="25" rx="10" fill="#303632"/>'
+         '<rect x="19.5" y="20" width="25" height="10" rx="5" fill="#fff"/>'
+         '<circle class="eye" cx="37.5" cy="25" r="3.1" fill="#24796c"/>'
+         '<rect x="9" y="36" width="46" height="11" rx="5.5" fill="#303632"/>'
+         '<g class="wheel"><circle cx="20" cy="51" r="8" fill="#fff" stroke="#303632" stroke-width="3.6"/>'
+         '<path d="M20 45.5v11" stroke="#303632" stroke-width="2.4"/></g>'
+         '<g class="wheel"><circle cx="44" cy="51" r="8" fill="#fff" stroke="#303632" stroke-width="3.6"/>'
+         '<path d="M44 45.5v11" stroke="#303632" stroke-width="2.4"/></g></svg>')
+# map geometry in px: cell, gap, space between boards, row-label width, column-label height, plate padding
+U, G, SP, LW, LH, PAD = 34, 6, 18, 140, 96, 7
 
 
 def map_cols():
@@ -199,16 +203,32 @@ def map_cols():
 
 def build_map():
     cols = map_cols()
-    tmpl = "132px " + " ".join("16px" if c is None else "22px" for c in cols)
-    h = [f'<div class="map-grid" style="grid-template-columns:{tmpl}"><span></span>']
+    tmpl = f"{LW}px " + " ".join(f"{SP}px" if c is None else f"{U}px" for c in cols)
+    h = [f'<div class="map-grid" style="grid-template-columns:{tmpl}">']
+    # one soft panel behind each board, with its title underneath
+    x, boards = LW + G, []
+    for c in cols:
+        w = SP if c is None else U
+        if c is not None:
+            if boards and boards[-1][0] == c[0] and boards[-1][3]:
+                boards[-1][2] = x + w
+            else:
+                boards.append([c[0], x, x + w, True])
+        elif boards:
+            boards[-1][3] = False
+        x += w + G
+    top, height = LH + G - PAD, len(THREADS) * U + (len(THREADS) - 1) * G + 2 * PAD
+    for name, x0, x1, _ in boards:
+        h.append(f'<span class="plate" style="left:{x0 - PAD}px;top:{top}px;width:{x1 - x0 + 2 * PAD}px;height:{height}px"></span>'
+                 f'<span class="btitle" style="left:{x0 - PAD}px;top:{top + height + 10}px">{name}</span>')
+    h.append("<span></span>")
     i = 0
     for c in cols:
         if c is None:
             h.append("<span></span>")
             continue
-        t, m, d = INFO[c[2]]
-        h.append(f'<button type="button" class="clabel" data-c="{i}" data-row="{slug(c[2])}" data-title="{plain(t)}" '
-                 f'data-meta="{plain(m)}" data-desc="{plain(d)}"><span>{c[1]}</span></button>')
+        h.append(f'<button type="button" class="clabel" data-c="{i}" data-row="{slug(c[2])}" '
+                 f'data-title="{plain(INFO[c[2]][0])}"><span>{c[1]}</span></button>')
         i += 1
     for r, (k, v) in enumerate(THREADS):
         h.append(f'<button type="button" class="tlabel" data-t="{k}" aria-pressed="false">{v}</button>')
@@ -219,42 +239,14 @@ def build_map():
                 continue
             h.append(f'<span class="cell l{c[3].get(k, 0)}" data-c="{i}" data-r="{k}" style="--c:{i};--r:{r}"></span>')
             i += 1
-    h.append(f'<div class="lane">{SWIMMER}</div><span></span>')
-    boards = []
-    for c in cols:
-        if c is None:
-            boards.append(None)
-        elif boards and boards[-1] and boards[-1][0] == c[0]:
-            boards[-1][1] += 1
-        else:
-            boards.append([c[0], 1])
-    for b in boards:
-        h.append("<span></span>" if b is None else f'<span class="btitle" style="grid-column:span {b[1]}">{b[0]}</span>')
     return "".join(h) + "</div>"
 
 
-def build_mini():
-    h = ['<aside class="mini" aria-hidden="true">', SWIMMER, '<div class="mini-grid">']
-    for k, _ in THREADS:
-        i = 0
-        for c in map_cols():
-            if c is None:
-                h.append('<span class="gap"></span>')
-                continue
-            h.append(f'<span class="cell l{c[3].get(k, 0)}" data-c="{i}"></span>')
-            i += 1
-    ncol = len(map_cols())
-    return "".join(h) + f'</div><p class="mini-label"></p></aside>', ncol
-
-
-MINI, MINI_COLS = build_mini()
-MINI = MINI.replace('<div class="mini-grid">', '<div class="mini-grid" style="grid-template-columns:'
-                    + " ".join("5px" if c is None else "8px" for c in map_cols()) + '">')
-hero = ('<section class="hero"><div class="map">' + build_map()
-        + '</div>'
+hero = ('<section class="hero"><div class="map">' + build_map() + '</div>'
         '<div class="threads" role="group" aria-label="Highlight a topic"><span>highlight</span>'
         + "".join(f'<button type="button" data-t="{k}" aria-pressed="false">{v}</button>' for k, v in THREADS)
-        + '</div></section>' + MINI)
+        + '</div></section>'
+        + f'<aside class="bot" aria-hidden="true">{ROBOT}<p class="bot-label"></p></aside>')
 home = ('<main id="main" class="home">' + hero
         + room("01", "Experience", lst(map(xp_home, xp)) + '<a class="text-link more" href="/work/">More →</a>')
         + room("02", "Research", lst(map(paper_row, papers)))

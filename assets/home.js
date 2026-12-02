@@ -1,49 +1,36 @@
 // @ts-check
 'use strict';
-/* Home page only: the work-by-field map, its rover guide, topic highlighting, and timeline dots. */
+/* Home page only: the work-by-field map, the rover in the margin, topic highlighting, and timeline dots. */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const main = document.querySelector('main.home');
   if (!main) return;
   const home = main;
-  const all = (/** @type {string} */ sel, /** @type {ParentNode} */ root = document) =>
-    /** @type {HTMLElement[]} */ (Array.from(root.querySelectorAll(sel)));
+  const all = (/** @type {string} */ sel) => /** @type {HTMLElement[]} */ (Array.from(home.querySelectorAll(sel)));
 
-  const rows = all('.xp-row', home), topics = all('.tlabel, .threads button', home);
-  const cells = all('.map .cell', home), cols = all('.map .clabel', home);
-  const grid = /** @type {HTMLElement|null} */ (home.querySelector('.map-grid'));
-  const read = home.querySelector('.map-read');
-  const mini = /** @type {HTMLElement|null} */ (document.querySelector('.mini'));
-  const miniCells = mini ? all('.cell', mini) : [];
-  const miniLabel = mini ? mini.querySelector('.mini-label') : null;
-  const idle = read ? read.innerHTML : '';
-  /** @type {string|null} */ let locked = null;      // topic kept on by a click
-  /** @type {string|null} */ let reading = null;     // column of the row in view
-  /** @type {string|null} */ let hovered = null;     // column under the pointer
+  const rows = all('.xp-row'), topics = all('.tlabel, .threads button');
+  const cells = all('.map .cell'), cols = all('.map .clabel');
+  const grid = home.querySelector('.map-grid');
+  const bot = document.querySelector('.bot');
+  const botLabel = bot ? bot.querySelector('.bot-label') : null;
+  /** @type {string|null} */ let locked = null;     // topic kept on by a click
+  /** @type {string} */ let reading = '';           // name of the row in view
+  /** @type {string} */ let said = '';
+  let nodTimer = 0;
 
   const filled = (/** @type {HTMLElement} */ c) => !c.classList.contains('l0');
-  const text = (/** @type {string} */ tag, /** @type {string|undefined} */ s) => {
-    const n = document.createElement(tag); n.textContent = s || ''; return n;
-  };
 
-  /* ---- the rover drives to a column, in the map and in the docked mini map ---- */
-  /** @param {HTMLElement|null} host @param {string|null} col */
-  function swim(host, col) {
-    if (!host || col === null) return;
-    const fish = /** @type {HTMLElement|null} */ (host.querySelector('.swimmer'));
-    const cell = /** @type {HTMLElement|null} */ (host.querySelector(`.cell[data-c="${col}"]`));
-    if (!fish || !cell) return;
-    const x = Math.round(cell.offsetLeft + cell.offsetWidth / 2 - fish.offsetWidth / 2);
-    const was = Number(fish.dataset.x || x);
-    if (x !== was) {
-      fish.classList.toggle('left', x < was);
-      fish.classList.add('moving');
-      setTimeout(() => fish.classList.remove('moving'), 750);
-    }
-    fish.dataset.x = String(x);
-    fish.style.transform = `translateX(${x}px)`;
+  /* ---- the rover names what you are pointing at, or the row you are reading ---- */
+  /** @param {string} name */
+  function say(name) {
+    if (!bot || !botLabel || name === said) return;
+    said = name;
+    botLabel.textContent = name;
+    if (reduce || !name) return;
+    bot.classList.add('nod');
+    clearTimeout(nodTimer);
+    nodTimer = window.setTimeout(() => bot.classList.remove('nod'), 260);
   }
-  const place = () => { swim(grid, hovered || reading || '0'); swim(mini, reading || '0'); };
 
   /* ---- highlighting shared by the map, the chips and the lists ---- */
   /** @param {{topic?: string|null, col?: string|null}} what */
@@ -68,17 +55,8 @@
       b.classList.toggle('on', b.dataset.t === topic || topicsOf.has(b.dataset.t));
       b.setAttribute('aria-pressed', String(b.dataset.t === locked));
     });
-    hovered = col;
-    place();
-
-    if (!read) return;
-    if (colBtn) {
-      read.replaceChildren(text('b', colBtn.dataset.title), text('i', colBtn.dataset.meta), text('span', colBtn.dataset.desc));
-    } else if (topic) {
-      const name = (topics.find(b => b.dataset.t === topic) || { textContent: topic }).textContent || topic;
-      const where = cols.filter(b => colsWith.has(b.dataset.c)).map(b => b.dataset.title).join(' · ');
-      read.replaceChildren(text('b', name), text('span', where));
-    } else read.innerHTML = idle;
+    const topicBtn = topic ? topics.find(b => b.dataset.t === topic) : undefined;
+    say(colBtn ? colBtn.dataset.title || '' : topicBtn ? topicBtn.textContent || '' : reading);
   }
   const rest = () => paint({ topic: locked });
 
@@ -111,7 +89,7 @@
     });
   }
 
-  /* ---- rows fade in; the row being read fills its dot and calls the rover over ---- */
+  /* ---- rows fade in; the row being read fills its dot and the rover names it ---- */
   // only rows that start below the fold fade in, so nothing is ever hidden without this script
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
@@ -133,14 +111,9 @@
     }
     const started = window.scrollY > 40;
     rows.forEach(r => r.classList.toggle('is-active', r === best && started));
-    const btn = best && started ? cols.find(b => b.dataset.row === /** @type {HTMLElement} */ (best).id) : undefined;
-    if (btn && btn.dataset.c !== undefined && btn.dataset.c !== reading) {
-      reading = btn.dataset.c;
-      miniCells.forEach(c => c.classList.toggle('on', c.dataset.c === reading && filled(c)));
-      if (miniLabel) miniLabel.textContent = btn.textContent || '';
-    }
-    place();
-    if (mini && grid) mini.classList.toggle('show', started && grid.getBoundingClientRect().bottom < 0);
+    const head = best && started ? /** @type {HTMLElement} */ (best).querySelector('.xp-org, span') : null;
+    reading = head ? head.textContent || '' : '';
+    if (!home.classList.contains('filtering') || locked) say(reading);
   };
   window.addEventListener('scroll', () => {
     document.documentElement.classList.add('scrolling');
@@ -148,7 +121,4 @@
     still = window.setTimeout(() => document.documentElement.classList.remove('scrolling'), 220);
     if (!queued) { queued = true; requestAnimationFrame(mark); }
   }, { passive: true });
-  window.addEventListener('resize', place);
-  if (mini) mini.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
-  place();
 })();

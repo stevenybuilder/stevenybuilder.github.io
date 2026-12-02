@@ -24,13 +24,15 @@ for (const [name, w, h] of [['desktop', 1440, 900], ['laptop', 1024, 768], ['mob
     await cell.hover(); await page.waitForTimeout(900);
     const lit = await page.locator('.home .xp-row.hit').getAttribute('id');
     if (lit !== 'r-world-mechanics') problems.push(`${name}: hovering a column highlighted row "${lit}"`);
-    const fish = await page.locator('.map .swimmer').boundingBox(), cb = await cell.boundingBox();
-    if (Math.abs((fish.x + fish.width / 2) - (cb.x + cb.width / 2)) > 3) problems.push(`${name}: robot not under the hovered column`);
-    await page.screenshot({ path: `${out}/${name}_2_column.png`, clip: { x: 0, y: 0, width: w, height: 640 } });
+    if (name === 'desktop') {
+      const said = await page.locator('.bot-label').textContent();
+      if (said !== 'World Mechanics') problems.push(`desktop: robot label says "${said}"`);
+    }
+    await page.screenshot({ path: `${out}/${name}_2_column.png`, clip: { x: 0, y: 0, width: w, height: 720 } });
     await page.locator('.tlabel[data-t="wm"]').hover(); await page.waitForTimeout(500);
     const hits = await page.locator('.home .xp-row.hit').count();
     if (hits !== 3) problems.push(`${name}: expected 3 world-model rows highlighted, got ${hits}`);
-    await page.screenshot({ path: `${out}/${name}_3_topic.png`, clip: { x: 0, y: 0, width: w, height: 640 } });
+    await page.screenshot({ path: `${out}/${name}_3_topic.png`, clip: { x: 0, y: 0, width: w, height: 720 } });
     // click a column label: the page scrolls to that row
     await page.locator('.clabel[data-c="7"]').click(); await page.waitForTimeout(1300);
     const inView = await page.evaluate(() => { const b = document.getElementById('r-corl-2026').getBoundingClientRect(); return b.top > 0 && b.bottom < innerHeight; });
@@ -52,10 +54,8 @@ for (const [name, w, h] of [['desktop', 1440, 900], ['laptop', 1024, 768], ['mob
   const active = await page.locator('.home .xp-row.is-active').count();
   if (active !== 1) problems.push(`${name}: expected 1 active timeline row, got ${active}`);
   if (name === 'desktop') {
-    const shown = await page.locator('.mini.show').count();
-    if (!shown) problems.push('desktop: docked mini map did not appear');
-    const on = await page.locator('.mini .cell.on').count();
-    if (!on) problems.push('desktop: mini map has no lit column');
+    const said = await page.locator('.bot-label').textContent();
+    if (!said) problems.push('desktop: robot did not name the row being read');
   }
   await page.screenshot({ path: `${out}/${name}_5_scrolled.png` });
   await ctx.close();
