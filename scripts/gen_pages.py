@@ -92,6 +92,22 @@ awards = [
 posts = [("Changing a robot’s mind", "September 5, 2026", "/pick-it-up/")]
 
 
+TOPICS = {
+    "Stanford University": "stat", "Experian": "llm stat", "World Mechanics": "wm vis",
+    "Anthropic": "vis neuro", "UC Irvine Center for the Neurobiology of Learning and Memory": "neuro vis stat",
+    "U.S. Department of Commerce": "stat", "CoRL 2026": "wm rob", "NeurIPS 2026": "wm",
+    "Intuit AI/ML Hackathon": "stat", "Google DeepMind Hackathon": "llm", "Experian Global AI Hackathon": "llm",
+    "Changing a robot’s mind": "rob llm",
+}
+THREADS = [("wm", "world models"), ("rob", "robotics"), ("vis", "vision"), ("llm", "LLM agents"),
+           ("neuro", "neuroscience"), ("stat", "statistics")]
+
+
+def row_open(name):
+    t = TOPICS.get(name, "")
+    return f'<div class="xp-row" data-t="{t}">' if t else '<div class="xp-row">'
+
+
 def link_row(links):
     if not links:
         return ""
@@ -106,7 +122,7 @@ def role_line(x):
 
 def xp_home(x):
     desc = f'<p class="xp-desc">{x["short"]}</p>' if x["short"] else ""
-    return (f'<div class="xp-row"><div class="xp-top"><span class="xp-org">{x["org"]}</span>'
+    return (f'{row_open(x["org"])}<div class="xp-top"><span class="xp-org">{x["org"]}</span>'
             f'<span class="xp-date">{x["date"]}</span></div>{role_line(x)}{desc}{link_row(x["links"])}</div>')
 
 
@@ -119,13 +135,13 @@ def xp_work(x):
 
 
 def paper_row(p):
-    return (f'<div class="xp-row"><div class="xp-top"><span class="xp-org">{p["conf"]}</span>'
+    return (f'{row_open(p["conf"])}<div class="xp-top"><span class="xp-org">{p["conf"]}</span>'
             f'<span class="xp-date">{p["date"]}</span></div><p class="xp-role">{p["title"]}</p>'
             f'<p class="xp-desc">{p["venue"]} · <u>Steven Yang</u></p>{link_row(p["links"])}</div>')
 
 
 def post_row(p):
-    return f'<a class="xp-row post-row" href="{p[2]}"><span>{p[0]}</span><span class="xp-date">{p[1]}</span></a>'
+    return f'<a class="xp-row post-row" data-t="{TOPICS.get(p[0], "")}" href="{p[2]}"><span>{p[0]}</span><span class="xp-date">{p[1]}</span></a>'
 
 
 def room(n, title, body):
@@ -136,12 +152,20 @@ def lst(rows):
     return '<div class="xp-list">' + "".join(rows) + "</div>"
 
 
-home = ('<main id="main" class="home">'
+hero = ('<section class="hero"><div class="arm-stage"><canvas id="arm" role="img" aria-label="A two-link robot arm '
+        'reaching toward the pointer. Behind an occluding panel the arm is drawn as a dashed, remembered pose."></canvas></div>'
+        '<p class="arm-cap"><span class="for-mouse">Move your cursor</span><span class="for-touch">Tap or drag</span>: the arm plans a path to it. Behind the panel the camera cannot see the arm, '
+        'so the model has to remember where it is. <a href="/research/">That is the problem in my CoRL paper →</a></p>'
+        '<div class="threads" role="group" aria-label="Highlight a topic"><span>highlight</span>'
+        + "".join(f'<button type="button" data-t="{k}" aria-pressed="false">{v}</button>' for k, v in THREADS)
+        + '</div></section>')
+home = ('<main id="main" class="home">' + hero
         + room("01", "Experience", lst(map(xp_home, xp)) + '<a class="text-link more" href="/work/">More →</a>')
         + room("02", "Research", lst(map(paper_row, papers)))
         + room("03", "Awards", lst(map(xp_home, awards)))
         + room("04", "Writing", lst(map(post_row, posts)))
-        + "</main>")
+        + "</main>"
+        + '<script defer src="/assets/home.js?v=HOMEJS"></script>')
 work = ('<main id="main" class="simple-page"><h1>Work</h1>'
         + room("00", "Education", lst(
             f'<div class="xp-row"><span class="xp-org">{o}</span><p class="xp-desc">{l}</p></div>' for o, l in edu))
@@ -198,6 +222,8 @@ out = {
     "writing/index.html": page("Writing", "Research reports and experiments by Steven Yang.", "writing/", "writing", writing),
     "about/index.html": page("About Me", ABOUT_DESC, "about/", "about", about),
 }
+homejs = hashlib.sha256((root / "assets/home.js").read_bytes()).hexdigest()[:10]
+out["index.html"] = out["index.html"].replace("home.js?v=HOMEJS", f"home.js?v={homejs}")
 for rel, html in out.items():
     (root / rel).write_text(html, encoding="utf-8")
 
