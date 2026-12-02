@@ -4,6 +4,7 @@ Four tabs: Home, Research, Writing, About. /work/ stays as the "More" page behin
 Usage: python3 gen_pages.py <site-root>
 """
 import hashlib
+import html
 import re
 import sys
 from pathlib import Path
@@ -92,20 +93,35 @@ awards = [
 posts = [("Changing a robot’s mind", "September 5, 2026", "/pick-it-up/")]
 
 
-TOPICS = {
-    "Stanford University": "stat", "Experian": "llm stat", "World Mechanics": "wm vis",
-    "Anthropic": "vis neuro", "UC Irvine Center for the Neurobiology of Learning and Memory": "neuro vis stat",
-    "U.S. Department of Commerce": "stat", "CoRL 2026": "wm rob", "NeurIPS 2026": "wm",
-    "Intuit AI/ML Hackathon": "stat", "Google DeepMind Hackathon": "llm", "Experian Global AI Hackathon": "llm",
-    "Changing a robot’s mind": "rob llm",
-}
-THREADS = [("wm", "world models"), ("rob", "robotics"), ("vis", "vision"), ("llm", "LLM agents"),
-           ("neuro", "neuroscience"), ("stat", "statistics")]
+THREADS = [("wm", "world models"), ("rob", "robotics"), ("cv", "computer vision"), ("ml", "machine learning"),
+           ("llm", "LLM agents"), ("neuro", "neuroscience"), ("stat", "statistics")]
+# (board, column label, row name, {topic: 2 = core of the work, 1 = used})
+MAP = [
+    ("Experience", "Stanford", "Stanford University", {"stat": 2, "ml": 1}),
+    ("Experience", "Experian", "Experian", {"llm": 2, "ml": 2, "stat": 1}),
+    ("Experience", "Databricks", "Databricks", {"ml": 1}),
+    ("Experience", "World Mechanics", "World Mechanics", {"wm": 2, "cv": 2, "ml": 1}),
+    ("Experience", "Anthropic", "Anthropic", {"cv": 2, "neuro": 2, "ml": 1, "stat": 1}),
+    ("Experience", "UC Irvine", "UC Irvine Center for the Neurobiology of Learning and Memory",
+     {"neuro": 2, "cv": 2, "stat": 2, "ml": 1}),
+    ("Experience", "Commerce", "U.S. Department of Commerce", {"stat": 2}),
+    ("Research", "CoRL", "CoRL 2026", {"wm": 2, "rob": 2, "ml": 1}),
+    ("Research", "NeurIPS", "NeurIPS 2026", {"wm": 2, "ml": 1}),
+    ("Awards", "Intuit", "Intuit AI/ML Hackathon", {"ml": 2, "stat": 1}),
+    ("Awards", "DeepMind", "Google DeepMind Hackathon", {"llm": 2}),
+    ("Awards", "Experian AI", "Experian Global AI Hackathon", {"llm": 2, "ml": 1}),
+    ("Writing", "pi0.5", "Changing a robot’s mind", {"rob": 2, "llm": 1, "ml": 1}),
+]
+TOPICS = {name: " ".join(k for k, _ in THREADS if k in lv) for _, _, name, lv in MAP}
+
+
+def slug(name):
+    return "r-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
 def row_open(name):
     t = TOPICS.get(name, "")
-    return f'<div class="xp-row" data-t="{t}">' if t else '<div class="xp-row">'
+    return f'<div class="xp-row" id="{slug(name)}" data-t="{t}">' if t else '<div class="xp-row">'
 
 
 def link_row(links):
@@ -141,7 +157,7 @@ def paper_row(p):
 
 
 def post_row(p):
-    return f'<a class="xp-row post-row" data-t="{TOPICS.get(p[0], "")}" href="{p[2]}"><span>{p[0]}</span><span class="xp-date">{p[1]}</span></a>'
+    return f'<a class="xp-row post-row" id="{slug(p[0])}" data-t="{TOPICS.get(p[0], "")}" href="{p[2]}"><span>{p[0]}</span><span class="xp-date">{p[1]}</span></a>'
 
 
 def room(n, title, body):
@@ -152,13 +168,87 @@ def lst(rows):
     return '<div class="xp-list">' + "".join(rows) + "</div>"
 
 
-hero = ('<section class="hero"><div class="arm-stage"><canvas id="arm" role="img" aria-label="A two-link robot arm '
-        'reaching toward the pointer. Behind an occluding panel the arm is drawn as a dashed, remembered pose."></canvas></div>'
-        '<p class="arm-cap"><span class="for-mouse">Move your cursor</span><span class="for-touch">Tap or drag</span>: the arm plans a path to it. Behind the panel the camera cannot see the arm, '
-        'so the model has to remember where it is. <a href="/research/">That is the problem in my CoRL paper →</a></p>'
+def plain(t):
+    return html.escape(re.sub(r"<[^>]+>", "", t), quote=True)
+
+
+INFO = {x["org"]: (x["org"], f'{x["date"]} · {x["role"]}', x["short"]) for x in xp + awards}
+INFO.update({p["conf"]: (p["conf"], f'{p["date"]} · {p["venue"]}', p["title"]) for p in papers})
+INFO.update({p[0]: (p[0], p[1], "Does pi0.5, a vision-language-action robot policy, have an editable instruction-following circuit? "
+                    "Research report and code.") for p in posts})
+SWIMMER = ('<span class="swimmer" aria-hidden="true"><img src="/assets/hippocampus.webp" alt="" width="30" height="30"></span>')
+
+
+def map_cols():
+    cols, prev = [], None
+    for m in MAP:
+        if prev and m[0] != prev:
+            cols.append(None)
+        cols.append(m)
+        prev = m[0]
+    return cols
+
+
+def build_map():
+    cols = map_cols()
+    tmpl = "150px " + " ".join("12px" if c is None else "30px" for c in cols)
+    h = [f'<div class="map-grid" style="grid-template-columns:{tmpl}"><span></span>']
+    i = 0
+    for c in cols:
+        if c is None:
+            h.append("<span></span>")
+            continue
+        t, m, d = INFO[c[2]]
+        h.append(f'<button type="button" class="clabel" data-c="{i}" data-row="{slug(c[2])}" data-title="{plain(t)}" '
+                 f'data-meta="{plain(m)}" data-desc="{plain(d)}"><span>{c[1]}</span></button>')
+        i += 1
+    for r, (k, v) in enumerate(THREADS):
+        h.append(f'<button type="button" class="tlabel" data-t="{k}" aria-pressed="false">{v}</button>')
+        i = 0
+        for c in cols:
+            if c is None:
+                h.append("<span></span>")
+                continue
+            h.append(f'<span class="cell l{c[3].get(k, 0)}" data-c="{i}" data-r="{k}" style="--c:{i};--r:{r}"></span>')
+            i += 1
+    h.append(f'<div class="lane">{SWIMMER}</div><span></span>')
+    boards = []
+    for c in cols:
+        if c is None:
+            boards.append(None)
+        elif boards and boards[-1] and boards[-1][0] == c[0]:
+            boards[-1][1] += 1
+        else:
+            boards.append([c[0], 1])
+    for b in boards:
+        h.append("<span></span>" if b is None else f'<span class="btitle" style="grid-column:span {b[1]}">{b[0]}</span>')
+    return "".join(h) + "</div>"
+
+
+def build_mini():
+    h = ['<aside class="mini" aria-hidden="true">', SWIMMER, '<div class="mini-grid">']
+    for k, _ in THREADS:
+        i = 0
+        for c in map_cols():
+            if c is None:
+                h.append('<span class="gap"></span>')
+                continue
+            h.append(f'<span class="cell l{c[3].get(k, 0)}" data-c="{i}"></span>')
+            i += 1
+    ncol = len(map_cols())
+    return "".join(h) + f'</div><p class="mini-label"></p></aside>', ncol
+
+
+MINI, MINI_COLS = build_mini()
+MINI = MINI.replace('<div class="mini-grid">', '<div class="mini-grid" style="grid-template-columns:'
+                    + " ".join("5px" if c is None else "8px" for c in map_cols()) + '">')
+hero = ('<section class="hero"><div class="map">' + build_map()
+        + '<p class="map-read" aria-live="polite"><b>What I have worked on, by field.</b><span>Each column is a place or a paper, '
+        'each row a field. Dark squares were the core of the work, light ones were used along the way. '
+        'Hover a square, or click it to jump there.</span></p></div>'
         '<div class="threads" role="group" aria-label="Highlight a topic"><span>highlight</span>'
         + "".join(f'<button type="button" data-t="{k}" aria-pressed="false">{v}</button>' for k, v in THREADS)
-        + '</div></section>')
+        + '</div></section>' + MINI)
 home = ('<main id="main" class="home">' + hero
         + room("01", "Experience", lst(map(xp_home, xp)) + '<a class="text-link more" href="/work/">More →</a>')
         + room("02", "Research", lst(map(paper_row, papers)))
