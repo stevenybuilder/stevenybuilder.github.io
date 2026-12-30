@@ -16,3 +16,18 @@ if(videos.length){const play=$('#video-play'),slider=$('#video-time');let runnin
 for(const id of['home-video','opening-video']){const v=$('#'+id);if(!v)continue;v.playbackRate=Number(v.dataset.playbackRate||.5);const button=$('#home-play');if(id==='home-video'&&button){button.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause();v.onplay=()=>button.textContent='Pause';v.onpause=()=>button.textContent='Play';}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause();}),{threshold:.35}).observe(v);}
 if($('#trajectory-chart'))data('trajectories',d=>{const s=$('#trajectory-chart'),slider=$('#trajectory-step'),all=Object.values(d).flat(),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),lo=[Math.min(...xs),Math.min(...ys)],hi=[Math.max(...xs),Math.max(...ys)],scale=Math.min(650/(hi[0]-lo[0]),300/(hi[1]-lo[1]));function xy(p){return[400+(p[0]-(hi[0]+lo[0])/2)*scale,185-(p[1]-(hi[1]+lo[1])/2)*scale];}function draw(){s.replaceChildren();label(s,400,409,'Workspace X–Y · equal spatial scale',{'text-anchor':'middle'});for(const[k,c]of[['conflict',colors.red],['correct',colors.green],['state_live',colors.blue],['state_early',colors.amber]]){const pts=d[k].slice(0,+slider.value+1).map(xy);path(s,pts,c,2.5);const p=pts.at(-1);if(p)el(s,'circle',{cx:p[0],cy:p[1],r:5,fill:c});}$('#trajectory-value').textContent=slider.value;}draw();replay($('#trajectory-play'),slider,draw,25);});
 const search=$('#post-search');if(search){function filter(){const q=search.value.toLowerCase();let count=0;document.querySelectorAll('[data-search]').forEach(n=>{n.hidden=!n.dataset.search.toLowerCase().includes(q);if(!n.hidden)count++;});$('.empty-state').style.display=count?'none':'block';}search.value=new URLSearchParams(location.search).get('q')||'';search.oninput=filter;filter();}
+
+const theme = $('.theme');
+if (theme) {
+  const root = document.documentElement;
+  function syncTheme(){
+    theme.setAttribute('aria-label', root.dataset.theme==='light'?'Use dark theme':'Use light theme');
+  }
+  theme.hidden = false;
+  syncTheme();
+  theme.onclick = () => {
+    root.dataset.theme = root.dataset.theme==='light'?'dark':'light';
+    try { localStorage.setItem('theme',root.dataset.theme); } catch {}
+    syncTheme();
+  };
+}

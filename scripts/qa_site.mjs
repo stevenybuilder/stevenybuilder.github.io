@@ -1,64 +1,61 @@
-// Browser check for the site: desktop, laptop and phone; map hover, topic, click-to-jump and scroll states.
-// Needs playwright-core (npm i playwright-core) and a local server: python3 -m http.server 4173
-// Usage: node scripts/qa_site.mjs <screenshot-dir> [base-url]
-import { chromium } from 'playwright-core';
-const out = process.argv[2], base = process.argv[3] || 'http://localhost:4173';
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
-const problems = [];
-for (const [name, w, h] of [['desktop', 1440, 900], ['laptop', 1024, 768], ['mobile', 390, 844]]) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, hasTouch: name === 'mobile' });
-  const page = await ctx.newPage();
-  page.on('console', m => { if (m.type() === 'error') problems.push(`${name} console: ${m.text()}`); });
-  page.on('pageerror', e => problems.push(`${name} pageerror: ${e.message}`));
-  for (const route of ['/', '/research/', '/writing/', '/about/', '/work/']) {
-    await page.goto(base + route, { waitUntil: 'networkidle' });
-    const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    if (over > 1) problems.push(`${name} ${route}: horizontal overflow ${over}px`);
-  }
-  await page.goto(base + '/', { waitUntil: 'networkidle' });
-  await page.waitForTimeout(900);
-  await page.screenshot({ path: `${out}/${name}_1_top.png` });
-  if (name !== 'mobile') {
-    // hover a filled square: its column lights up, the readout names it, the seahorse swims over
-    const cell = page.locator('.map .cell.l2[data-c="3"]').first();
-    await cell.hover(); await page.waitForTimeout(900);
-    const lit = await page.locator('.home .xp-row.hit').getAttribute('id');
-    if (lit !== 'r-world-mechanics') problems.push(`${name}: hovering a column highlighted row "${lit}"`);
-    if (name === 'desktop') {
-      const said = await page.locator('.bot-label').textContent();
-      if (said !== 'World Mechanics') problems.push(`desktop: robot label says "${said}"`);
+import {createRequire} from 'node:module';
+import {mkdirSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const {chromium}=createRequire(import.meta.url)('playwright-core');
+const [out='output/qa',base='http://127.0.0.1:4173']=process.argv.slice(2);
+mkdirSync(out,{recursive:true});
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const errors=[];
+try {
+  const page=await browser.newPage({reducedMotion:'reduce'});
+  page.setDefaultTimeout(9000);
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('response',r=>{if(r.status()>=400 && r.url().startsWith(base) && !r.url().includes('404.html'))errors.push(r.url())});
+  for(const path of ['/','/research/','/work/','/writing/','/about/','/404.html','/pick-it-up/']){
+    const response=await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:24000});
+    assert(response.ok()||path==='/404.html');
+    assert.equal(await page.locator('h1').count(),1);
+    assert.equal(await page.locator('.map').count(),0);
+    if(path==='/') await page.waitForSelector('.planet canvas.ready');
+    for (const width of [1440,1101,1024,850,768,681,680,390,320]){
+      await page.setViewportSize({width,height:915});
+      const extra=await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
+      if(extra>0)errors.push([path,width,extra]);
+      if(width===390||width===1440) await page.screenshot({path:out+'/'+(path.split('/')[1]||'home')+'-'+width+'.png'});
     }
-    await page.screenshot({ path: `${out}/${name}_2_column.png`, clip: { x: 0, y: 0, width: w, height: 720 } });
-    await page.locator('.tlabel[data-t="wm"]').hover(); await page.waitForTimeout(500);
-    const hits = await page.locator('.home .xp-row.hit').count();
-    if (hits !== 3) problems.push(`${name}: expected 3 world-model rows highlighted, got ${hits}`);
-    await page.screenshot({ path: `${out}/${name}_3_topic.png`, clip: { x: 0, y: 0, width: w, height: 720 } });
-    // click a column label: the page scrolls to that row
-    await page.locator('.clabel[data-c="7"]').click(); await page.waitForTimeout(1300);
-    const inView = await page.evaluate(() => { const b = document.getElementById('r-corl-2026').getBoundingClientRect(); return b.top > 0 && b.bottom < innerHeight; });
-    if (!inView) problems.push(`${name}: clicking CoRL did not scroll its row into view`);
-    await page.screenshot({ path: `${out}/${name}_4_jump.png` });
-  } else {
-    await page.locator('.threads button[data-t="ml"]').tap(); await page.waitForTimeout(400);
-    const hits = await page.locator('.home .xp-row.hit').count();
-    if (hits < 8) problems.push(`mobile: machine learning chip highlighted only ${hits} rows`);
-    await page.locator('.threads button[data-t="ml"]').tap();
+    if(path==='/'){
+      assert.equal(await page.locator('.project-row').count(),3);
+      const planet=page.locator('.planet canvas');
+      await planet.press('ArrowRight');
+      await page.waitForSelector('canvas[aria-valuenow="-68"]');
+      const xy=await planet.boundingBox();
+      await page.mouse.move(xy.x+20,xy.y+35);
+      await page.mouse.down();
+      await page.mouse.move(xy.x+53,xy.y+35,{steps:4});
+      await page.mouse.up();
+      await page.waitForSelector('canvas:not([aria-valuenow="-68"])');
+      await page.locator('.theme').click();
+      assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+      await page.locator('.paddle video').evaluate(async v=>{await v.play();v.pause()});
+    }
+    if(path==='/research/'){
+      assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+      await page.locator('.theme').click();
+    }
+    if(path==='/writing/'){
+      await page.fill('#post-search','CUDA');
+      assert.equal(await page.locator('article:visible').count(),1);
+      await page.fill('#post-search','nonexistent');
+      assert(await page.locator('.empty-state').isVisible());
+      await page.fill('#post-search','');
+      assert.equal(await page.locator('article:visible').count(),4);
+    }
+    if(path==='/pick-it-up/'){
+      await page.waitForSelector('#dose-chart path, #dose-chart line',{state:'attached'});
+      await page.locator('#dose-step').press('Home');
+      await page.locator('#trajectory-step').press('End');
+    }
+    console.log(path, 'checked',errors);
   }
-  await page.mouse.move(5, 5);
-  const total = await page.evaluate(() => document.documentElement.scrollHeight);
-  for (let y = 0; y < total; y += Math.round(h * 0.6)) { await page.evaluate(v => window.scrollTo(0, v), y); await page.waitForTimeout(160); }
-  await page.waitForTimeout(700);
-  const stuck = await page.locator('.home .xp-row.pre').count();
-  if (stuck) problems.push(`${name}: ${stuck} rows never faded in`);
-  await page.evaluate(() => window.scrollTo(0, 1250)); await page.waitForTimeout(900);
-  const active = await page.locator('.home .xp-row.is-active').count();
-  if (active !== 1) problems.push(`${name}: expected 1 active timeline row, got ${active}`);
-  if (name === 'desktop') {
-    const said = await page.locator('.bot-label').textContent();
-    if (!said) problems.push('desktop: robot did not name the row being read');
-  }
-  await page.screenshot({ path: `${out}/${name}_5_scrolled.png` });
-  await ctx.close();
-}
-await browser.close();
-console.log(problems.length ? problems.join('\n') : 'no problems found');
+  assert.deepEqual(errors,[]);
+} finally {await browser.close()}

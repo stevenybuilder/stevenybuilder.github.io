@@ -1,13 +1,18 @@
-# Steven Yang’s research blog
+# Steven Yang
 
-A static personal site with a report on instruction following in π0.5.
+Personal site and interactive research notes at [stevenybuilder.github.io](https://stevenybuilder.github.io/).
 
-Edit the report in `content/pick-it-up.html`, shared pages in `scripts/build.mjs`, and presentation in `assets/site.css` and `assets/site.js`.
+Edit the pages in scripts/profile.mjs, the illustrations in scripts/art.mjs and the shared layout in scripts/build.mjs. The globe projects the [2016 Black Marble map from NASA Earth Observatory](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/) onto a sphere in the browser. The paddle video and poster come from [RGB to 3D asset](https://github.com/stevenybuilder/rgb-to-3d-asset).
 
-Build with `node scripts/build.mjs`. Preview with `python3 -m http.server 4173`.
+Build with Node.js and serve the repository root.
 
-The figures use recorded experiment data, not illustrative numbers. Downloadable data and source hashes live in `assets/data/`. Robot clips are cropped from the archived recording and encoded for the browser; no generated frames or reconstructed scene details are added. The browser plays the clips at half their encoded rate for inspection.
+    node scripts/build.mjs
+    python3 -m http.server 4173 --bind 127.0.0.1
 
-To regenerate assets from the research archive, install NumPy and Matplotlib and run `python scripts/prepare_assets.py /path/to/research-archive` (FFmpeg is required). The source archive is not needed to build or serve the site.
+For browser checks, install playwright-core and Google Chrome, then run the following command with the server running.
 
-Experiment code: https://github.com/stevenybuilder/mechinterp-vla
+    node scripts/qa_site.mjs output/qa http://127.0.0.1:4173
+
+The π0.5 article lives in content/pick-it-up.html. Its figures use recorded experiment data. Downloadable data and source hashes live in assets/data/. Robot clips come from the archived recordings. See the [experiment code](https://github.com/stevenybuilder/mechinterp-vla).
+
+To regenerate the article assets from the research archive, install NumPy, Matplotlib and FFmpeg and run python3 scripts/prepare_assets.py /path/to/research-archive. The archive is optional for ordinary site builds.
