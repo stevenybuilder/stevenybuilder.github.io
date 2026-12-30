@@ -112,7 +112,7 @@ const about = `<h1>About me</h1>
 <p>Outside the lab, I compete in martial arts. If you’re in New York and want to talk robots or training, <a href="mailto:stevenybusiness@gmail.com">say hi</a>.</p>
 <p><a href="/work/">Work and teaching →</a></p>
 <section><h2>Hackathons</h2>${awards}</section>
-<section><h2>About this site</h2><p>The globe on my homepage uses <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">NASA Earth Observatory’s Black Marble</a> map of nighttime lights from 2016. Drag it to find your city, or use the arrow keys.</p></section>`;
+<section><h2>About this site</h2><p>The globe on my homepage uses <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">the Black Marble</a> map of nighttime lights from 2016. Drag it to find your city, or use the arrow keys.</p></section>`;
 
 const roles = [
   ['Stanford University','Oct 2026 – present','I teach a weekly section of Probability for AI, covering probability, statistics and the math behind transformers.'],

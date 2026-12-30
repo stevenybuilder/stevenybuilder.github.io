@@ -31,5 +31,5 @@ export const earth = `<figure class="planet">
   </svg>
   <canvas width="660" height="660" role="slider" tabindex="0" aria-label="Rotate Earth, central longitude" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="-78" aria-describedby="earth-help"></canvas>
   <span class="skip" id="earth-help">Drag the globe or use the left and right arrow keys.</span>
-  <figcaption><a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">NASA Earth Observatory</a> · <span>Drag to rotate</span></figcaption>
+  <figcaption>Drag to rotate</figcaption>
 </figure>`;

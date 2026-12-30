@@ -52,8 +52,6 @@
 }
 .planet canvas:active { cursor:grabbing }
 .planet figcaption { margin-top:16px; text-align:center; color:var(--dim); font-size:12px }
-.planet figcaption a { text-decoration:none }
-.planet figcaption span { white-space:nowrap }
 .home .intro+section { margin-top:24px }
 .project-row,.entry { padding:21px 0; border-bottom:1px solid var(--edge) }
 .project-row { display:grid; grid-template-columns:37px 1fr; gap:16px }
