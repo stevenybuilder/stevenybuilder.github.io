@@ -92,42 +92,20 @@
   .project-row p { margin-top:9px }
   .portrait { width:33%; margin:6px 0 14px 16px }
 }
-.portfolio,.report { isolation:isolate }
-.backdrop { background:var(--bg); position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:-1; --fade:0; --transit:0 }
-.stars {
-  position:absolute; inset:0 0 -120px; background:url(/assets/stars.svg) repeat;
-  mask-image:linear-gradient(to right,#000, #000b max(3%,50% - 470px),#0003 max(14%,50% - 370px),#0003 min(86%,50% + 370px),#000b min(97%,50% + 470px),#000);
-  transform:translateY(var(--drift,0px))
-}
-.horizon {
-  position:absolute; top:51%; left:calc(50% + 525px); width:clamp(720px,68vw,1280px);
-  max-width:none; transform:translate(-50%,-50%); opacity:calc(.76 * var(--fade));
-  border-radius:50%; box-shadow:-7px -8px 46px #4987fa44;
-  mask-image:linear-gradient(90deg,#0002 0%,#0003 23%,#0004 35%,#000 58%)
-}
-.orbital-arm {
-  position:absolute; left:0; top:39%; width:clamp(135px,19vw,410px); aspect-ratio:.94;
-  background:url(/assets/media/orbit.jpg) left 62% / 380% auto no-repeat;
-  mask-image:radial-gradient(ellipse 97% 52% at 0 50%,#000 68%,transparent);
-  mix-blend-mode:screen; opacity:calc(.45 * var(--transit));
-  transform:translateX(calc((var(--transit) - 1) * 30%))
-}
-[data-theme=light] .stars,.report .stars { filter:invert(1); opacity:.6 }
-[data-theme=light] .horizon,.report .horizon { opacity:calc(.055 * var(--fade)) }
-[data-theme=light] .orbital-arm,.report .orbital-arm { display:none }
+.intro { isolation:isolate; position:relative }
+.intro::before { content:""; position:absolute; inset:0 -24px; pointer-events:none; z-index:-1;
+  background:url(/assets/stars.svg) right top; mask-image:radial-gradient(ellipse 41% 56% at 83% 48%,black,transparent) }
+[data-theme=light] .intro::before { filter:invert(1) }
+.org { font-size:16px; font-weight:400; color:var(--dim) }
+.more-work { display:inline-block; margin-top:16px }
+@media(max-width:680px) { .intro::before { inset:0 -14px auto 45%; height:145px } }
 .entry .paper { display:block; font-size:18px; line-height:1.55; letter-spacing:-.012em; color:var(--dim); font-weight:400 }
 .paper b { white-space:nowrap }
 .entry .paper a { color:var(--link); font-weight:500; white-space:nowrap }
 .paper span::before { content:" · " }
 .planet canvas:focus:not(:focus-visible) { outline:none }
 .portfolio .project-row p { max-width:82ch }
-@media (max-width:1280px) {
-  .horizon { left:95%; opacity:calc(.31 * var(--fade)) }
-  .orbital-arm { opacity:calc(.18 * var(--transit)) }
-}
 @media (max-width:850px){
-  .horizon { width:110vw; left:100%; opacity:calc(.22 * var(--fade)) }
-  .orbital-arm { opacity:calc(.11 * var(--transit)) }
   .paper span { display:block; font-size:15px; margin-top:2px }
   .paper span::before { content:none }
   .entry .paper { font-size:17px }

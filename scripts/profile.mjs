@@ -6,7 +6,7 @@ const adk = 'Previously, I led three teams to build AI agents in Google Gemini u
 const contact = `<a href="mailto:stevenybusiness@gmail.com">Email</a><a href="${gh}">GitHub</a><a href="https://www.linkedin.com/in/stevenyang99">LinkedIn</a><a href="https://x.com/stevenyangt">X</a>`;
 
 export function header(nav, report) {
-  const links = [['home','Home'],['research','Research'],['writing','Writing'],['about','About']];
+  const links = [['home','Home'],['work','Work'],['research','Research'],['writing','Writing'],['about','About']];
   return `<header class="mast">
     <a class="handle" href="/" aria-label="Steven Yang, home"><span>stevenybuilder</span></a>
     <nav aria-label="Main">${links.map(([slug,label])=>`<a href="${slug==='home'?'/':'/'+slug+'/'}" ${nav===slug?'aria-current="page"':''}>${label}</a>`).join('')}</nav>
@@ -58,9 +58,9 @@ const more = `<article class="entry" id="r-changing-a-robot-s-mind"><h3><a href=
   <p>I isolated which video tokens control motion forecasts. The best late-layer intervention reduced directional error from <strong>92.1° to 11.3°</strong>.</p></article>`;
 
 const awards = `<ul class="awards">
-  <li><b>Google DeepMind Hackathon</b> · Best Use of DigitalOcean for <a href="${gh}/ai-meeting-autopilot">AI Meeting Autopilot</a> (2026)</li>
-  <li><b>AI Valley Robotics &amp; Hardware Hackathon</b> · Best Use of Convex for an ESP32 project (2025)</li>
-  <li><b>Intuit AI/ML Hackathon</b> · Second place at NY Tech Week (2026)</li>
+  <li><b>Google DeepMind Hackathon</b> · Best Use of DigitalOcean for <a href="${gh}/ai-meeting-autopilot">AI Meeting Autopilot</a></li>
+  <li><b>AI Valley Robotics &amp; Hardware Hackathon</b> · Best Use of Convex for an ESP32 project</li>
+  <li><b>Intuit AI/ML Hackathon</b> · Second place at NY Tech Week</li>
 </ul>`;
 
 const film = `<figure class="paddle">
@@ -77,9 +77,14 @@ const home = `<div class="intro">
 <section><h2>Selected projects</h2>${selected()}${film}</section>
 <section><h2>Research papers</h2>${papers}</section>
 <section><h2>More research</h2>${more}</section>
-<section><h2>Background</h2>
-<p>I previously studied spatial navigation and memory in UC Irvine’s Stark Lab and taught sections of Stanford’s Probability for AI.</p>
-${awards}<a href="/work/">More about my work →</a></section>`;
+<section><h2>Experience</h2>
+<article class="entry"><h3>ML Engineering Lead <span class="org">· Stark Lab, UC Irvine</span></h3>
+<p>I led five researchers using Python and CUDA to analyze terabytes of fMRI data. We modeled how activity in the hippocampus changes during spatial navigation.</p></article>
+<article class="entry"><h3>Section Leader <span class="org">· Stanford University</span></h3>
+<p>I taught sections of Probability for AI, covering probability, statistics and the math behind transformers.</p></article>
+<a class="more-work" href="/work/">More about my work →</a></section>
+<section><h2>Hackathons</h2>
+${awards}</section>`;
 
 const research = `<h1>Research</h1>
 <p>I study how memory and visual representations affect planning in robot policies and predictive world models.</p>
@@ -102,7 +107,7 @@ ${posts.map(([url,title,summary,keywords])=>`<article class="entry" data-search=
 const about = `<h1>About me</h1>
 <img class="portrait" src="/assets/media/about-steven-yang-headshot.webp" width="600" height="899" alt="Steven Yang">
 <p>I’m Steven, a computer science graduate student at Columbia University in New York.</p>
-<p>I started out studying human memory. At UC Irvine, I used brain scans to study how the hippocampus helps us tell similar places apart. Now I’m asking a related question about robots. When a familiar scene changes, what should a robot remember and what should it let go of?</p>
+<p>As ML engineering lead at UC Irvine’s Stark Lab, I used brain scans to study how the hippocampus helps us tell similar places apart. Now I’m asking a related question about robots. When a familiar scene changes, what should a robot remember and what should it let go of?</p>
 <p>I’m working on ways for robots to learn from new experiences without forgetting old skills. I also study how much data and compute a world model needs to plan well.</p>
 <p>Outside the lab, I compete in martial arts. If you’re in New York and want to talk robots or training, <a href="mailto:stevenybusiness@gmail.com">say hi</a>.</p>
 <p><a href="/work/">Work and teaching →</a></p>
@@ -110,16 +115,16 @@ const about = `<h1>About me</h1>
 <section><h2>About this site</h2><p>The globe on my homepage uses <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">the Black Marble</a> map of nighttime lights from 2016. Drag it to find your city, or use the arrow keys.</p></section>`;
 
 const roles = [
-  ['Stanford University','2026','I taught a weekly section of Probability for AI, covering probability, statistics and the math behind transformers.'],
-  ['AI and machine learning products','Oct 2021 – Oct 2026',`I led three teams to build AI agents in Google Gemini using the <a href="https://adk.dev/">Google Agent Development Kit</a>. I also built evaluation datasets and regression tests for a dispute assistant serving more than seven million consumers.`],
-  ['Databricks','Apr – Oct 2026','I served on the Product Advisory Board in New York.'],
-  ['World Mechanics','Sep 2026',`I reproduced a <a href="https://arxiv.org/abs/2602.07050">study of physics in video models</a> and extended it to test which internal changes steer V-JEPA 2’s forecasts. <a href="${gh}/jepa_physics">Code</a>`],
-  ['Claude for Life Sciences Hackathon','Jul 2026',`With medical and PhD students, I used 1,787 brain MRIs to study Alzheimer’s disease. <a href="${gh}/NeuroAD">NeuroAD</a> reached an AUC of 0.86 using MRI alone, with entire sites held out across 61 sites.`],
-  ['Stark Lab, UC Irvine','Jun 2017 – Mar 2020',`I used Python and CUDA to extract neural representations from terabytes of fMRI data, then modeled hippocampal activity during spatial navigation. I trained a team of five students in the <a href="https://faculty.sites.uci.edu/starklab/">lab</a>.`],
-  ['U.S. Department of Commerce','Jun – Aug 2019','I worked with four economists at the USPTO on a <a href="https://www.uspto.gov/sites/default/files/documents/USPTOSuccessAct.pdf">report to Congress</a> on innovation policy.']
+  ['Section Leader · Stanford University','I taught a weekly section of Probability for AI, covering probability, statistics and the math behind transformers.'],
+  ['Technical Product Manager · AI and ML Products',`I led three teams to build AI agents in Google Gemini using the <a href="https://adk.dev/">Google Agent Development Kit</a>. I also built evaluation datasets and regression tests for a dispute assistant serving more than seven million consumers.`],
+  ['Product Advisory Board · Databricks','I led discussions with industry partners in New York.'],
+  ['World Mechanics',`I reproduced a <a href="https://arxiv.org/abs/2602.07050">study of physics in video models</a> and extended it to test which internal changes steer V-JEPA 2’s forecasts. <a href="${gh}/jepa_physics">Code</a>`],
+  ['Claude for Life Sciences Hackathon',`With medical and PhD students, I used 1,787 brain MRIs to study Alzheimer’s disease. <a href="${gh}/NeuroAD">NeuroAD</a> reached an AUC of 0.86 using MRI alone, with entire sites held out across 61 sites.`],
+  ['ML Engineering Lead · Stark Lab, UC Irvine',`I used Python and CUDA to extract neural representations from terabytes of fMRI data, then modeled hippocampal activity during spatial navigation. I trained a team of five students in the <a href="https://faculty.sites.uci.edu/starklab/">lab</a>.`],
+  ['U.S. Department of Commerce','I worked with four economists at the USPTO on a <a href="https://www.uspto.gov/sites/default/files/documents/USPTOSuccessAct.pdf">report to Congress</a> on innovation policy.']
 ];
-const work = `<h1>Work and teaching</h1>${roles.map(([name,date,copy])=>`<article class="entry"><h2>${name}</h2><div class="venue">${date}</div><p>${copy}</p></article>`).join('')}
-<section><h2>Education</h2><p>Columbia University · M.S. Computer Science · 2026 – Present</p>
+const work = `<h1>Work and teaching</h1>${roles.map(([name,copy])=>`<article class="entry"><h2>${name}</h2><p>${copy}</p></article>`).join('')}
+<section><h2>Education</h2><p>Columbia University · M.S. Computer Science</p>
 <p>UC San Diego and UCLA · Computer science and mathematics</p><p>UC Irvine · Phi Beta Kappa, elected as a junior</p></section>`;
 
 export const pages = [

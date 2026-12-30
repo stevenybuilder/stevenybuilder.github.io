@@ -38,10 +38,9 @@ function page(title,description,body,route='',nav=''){
 <link rel="alternate" type="application/rss+xml" title="Steven Yang — Research notes" href="/feed.xml">
 ${report?'<link rel="stylesheet" href="/assets/site.css">':`<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>`}
 <link rel="stylesheet" href="/assets/profile.css?v=${styles}">
-<script defer src="/assets/earth.js?v=${globe}"></script>
+${nav==='home'?`<script defer src="/assets/earth.js?v=${globe}"></script>`:''}
 <script defer src="/assets/site.js"></script></head>
 <body class="${report?'report':'portfolio '+nav}">
-<div aria-hidden="true" class="backdrop"><div class="stars"></div><canvas class="horizon" width="760" height="760"></canvas><div class="orbital-arm"></div></div>
 <a class="skip" href="#main">Skip to content</a>
 ${header(nav,report)}
 ${body}

@@ -1,14 +1,10 @@
 // Orthographic projection of NASA's Black Marble. Precompute the visible hemisphere
 // so dragging only shifts texture coordinates, with no animation running at rest.
 (() => {
-  const hero = document.querySelector('.planet canvas');
-  const horizon = document.querySelector('.horizon');
-  const sky = document.querySelector('.backdrop');
-  const canvas = hero || horizon;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const canvas = document.querySelector('.planet canvas');
   const ctx = canvas.getContext('2d');
   const map = new Image();
-  const hide = () => { if (hero) hero.parentElement.hidden=true; horizon.hidden=true; };
+  const hide = () => { canvas.parentElement.hidden=true; };
   if (!ctx) return hide();
   map.onerror = hide;
   map.onload = () => {
@@ -33,16 +29,7 @@
     let longitude = -78, queued = false;
     function render(){
       queued = false;
-      const y=window.scrollY;
-      const distance=Math.max(1,document.documentElement.scrollHeight-innerHeight);
-      const progress=Math.min(1,Math.max(0,y/distance));
-      const rotation = reduce.matches ? 0 : progress*306;
-      const shift = Math.round(w*(longitude+rotation)/360);
-      const fade = hero ? Math.max(0,Math.min(1,(y-125)/245)) : 1;
-      sky.style.setProperty('--fade',fade);
-      sky.style.setProperty('--transit',reduce.matches?0:Math.sin(Math.PI*Math.max(0,1-Math.abs(progress-.7)*4)/2));
-      if (hero) hero.parentElement.style.opacity=1-fade;
-      sky.style.setProperty('--drift',(reduce.matches ? 0 : -progress*110)+'px');
+      const shift = Math.round(w*longitude/360);
       for(let k=0;k<offsets.length;k++){
         const pos = offsets[k];
         if(pos<0) continue;
@@ -56,25 +43,10 @@
         frame.data[p+3] = 255;
       }
       ctx.putImageData(frame,0,0);
-      if(hero) {
-        if(fade>0) {
-          const bg=horizon.getContext('2d');
-          bg.clearRect(0,0,size,size);
-          bg.drawImage(hero,0,0);
-        }
-        hero.setAttribute('aria-valuenow',Math.round(longitude));
-      }
+      canvas.setAttribute('aria-valuenow',Math.round(longitude));
     }
-    function schedule(){
-      if(!queued) requestAnimationFrame(render);
-      queued=true;
-    }
-    window.addEventListener('scroll',schedule,{passive:true});
-    window.addEventListener('resize',schedule);
-    reduce.addEventListener('change',schedule);
     render();
     canvas.classList.add('ready');
-    if(!hero) return;
     function turn(value){
       longitude = value>180 || value< -180 ? ((value+180)%360+360)%360-180 : value;
       if(!queued) requestAnimationFrame(render);
