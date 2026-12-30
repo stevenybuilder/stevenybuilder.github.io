@@ -117,3 +117,37 @@
   .entry .paper a { white-space:normal }
   .entry .paper b { white-space:normal }
 }
+
+/* Quiet reading column, with the star field in the margins. */
+.portfolio { position:relative; isolation:isolate }
+.portfolio::before {
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:-1;
+  background:url(/assets/stars.svg) 13px 5px / 770px auto repeat,
+    radial-gradient(ellipse 88% 525px at 76% 135px,#0f345455,transparent);
+  --gutter:max(24px,50% - 450px);
+  mask-image:linear-gradient(to right,black,black max(4px, var(--gutter) - 70px),transparent var(--gutter),transparent calc(100% - var(--gutter)),black min(calc(100% - 4px),calc(100% - var(--gutter) + 70px)),black);
+}
+[data-theme=light] .portfolio::before { filter:invert(1); opacity:.56 }
+.intro::before { mask-image:radial-gradient(ellipse 37% 66% at 85% 47%,black 53%,transparent) }
+.reach { display:flex; flex-wrap:wrap; gap:5px 21px; margin-top:18px; font-size:15px }
+.portfolio .reach a { color:var(--link); text-decoration:none }
+.portfolio .reach a:hover { text-decoration:underline }
+.portfolio p a { text-decoration-color:color-mix(in srgb,currentColor 45%,transparent); text-underline-offset:3px }
+.portfolio article { scroll-margin-top:24px }
+.planet::before {
+  content:""; position:absolute; inset:0 3.5% auto; aspect-ratio:1; pointer-events:none;
+  background:radial-gradient(ellipse 35% 37% at 20% 15%,#fab78147,transparent);
+  filter:blur(16px); z-index:-1
+}
+.orbiter { position:absolute; right:0; top:18%; width:40px; transform:rotate(48deg); transition:transform .6s ease }
+.orbiter svg { display:block; width:100% }
+.orbiter:hover,.orbiter:focus-visible { transform:translate(5px,8px) rotate(60deg) scale(1.15) }
+@media(prefers-reduced-motion:no-preference) {
+  .orbiter { animation:flyin 4.5s ease-out }
+  @keyframes flyin { from { translate:-15px -19px } to { translate:0 0 } }
+}
+@media(max-width:680px){
+  .orbiter { width:20px; right:-3px; top:10% }
+  .reach { margin-top:12px; gap:6px 17px }
+  .portfolio::before { background-size:460px auto,auto; opacity:.8 }
+}

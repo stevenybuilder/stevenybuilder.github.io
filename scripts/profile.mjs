@@ -2,7 +2,7 @@ import {earth} from './art.mjs';
 
 const gh = 'https://github.com/stevenybuilder';
 const site = 'https://stevenybuilder.github.io';
-const adk = 'Previously, I led three teams to build AI agents in Google Gemini using the Google Agent Development Kit (<a href="https://adk.dev/">ADK</a>).';
+const adk = 'Previously, I led three teams to build AI agents in <a href="https://venturebeat.com/business/experian-becomes-first-personal-finance-app-integrated-with-google-gemini">Google Gemini</a> using the <a href="https://adk.dev/">Google Agent Development Kit</a> (ADK).';
 const contact = `<a href="mailto:stevenybusiness@gmail.com">Email</a><a href="${gh}">GitHub</a><a href="https://www.linkedin.com/in/stevenyang99">LinkedIn</a><a href="https://x.com/stevenyangt">X</a>`;
 
 export function header(nav, report) {
@@ -20,13 +20,13 @@ export const footer = `<footer class="foot"><span>© 2026 Steven Yang</span><nav
 
 const projects = [
   ['car','BADAS 3.0','Autonomous driving','driving-rl','driving-rl',
-    'I fine-tuned the V-JEPA video encoder with GRPO and LoRA, raising open-loop PDMS by <strong>8.5 points</strong> on 3,397 held-out NAVSIM scenes. Batched CUDA scoring sped up training rounds <strong>12.4×</strong>.',
+    'I fine-tuned the V-JEPA video encoder with GRPO and LoRA, raising open-loop PDMS by <strong>8.5 points</strong> on 3,397 held-out NAVSIM scenes. <a href="https://stevenybuilder.github.io/driving-rl/#gpu">Batched CUDA scoring</a> sped up training rounds <strong>12.4×</strong>.',
     'I modified BADAS to update its trajectory only when a different maneuver ranked first. On 210 WorldEngine development scenes with reactive traffic, closed-loop PDMS rose 70% versus replanning every 0.5 seconds.'],
   ['flow','PhysicsNeMo','Fluid simulation','latent-grid-cfd','fluid-dynamics-wm',
-    'My 3D latent grid reduced temperature error by <strong>46%</strong> versus a UNet and <strong>67%</strong> versus a tuned Transolver across 192 held-out server rooms.',
+    'My <a href="https://github.com/stevenybuilder/fluid-dynamics-wm">3D latent grid</a> reduced temperature error by <strong>46%</strong> versus a UNet and <strong>67%</strong> versus a tuned Transolver across 192 held-out server rooms.',
     'At the same training budget, mean absolute error fell from 0.421 °C to 0.229 °C. The grid beat the UNet in 191 of 192 rooms.'],
   ['cube','VGGT-1B','3D reconstruction','rgb-to-3d-asset','rgb-to-3d-asset',
-    'Adapting VGGT’s camera pose head for object tracking raised rotation accuracy within 30° <strong>from 68.9% to 82.7%</strong> on held-out HO-Cap video.',
+    'Adapting VGGT’s camera pose head for object tracking raised rotation accuracy within 30° <strong>from 68.9% to 82.7%</strong> on <a href="https://stevenybuilder.github.io/rgb-to-3d-asset/#rotation">held-out HO-Cap video</a>.',
     `I fine-tuned the tracker on 857 simulated clips. On HOT3D, tracking accuracy rose from 62.8% to 71.0%. In the reconstruction model, distilling the image encoder reduced its size by 71%, from 609 MB to 175 MB. <a href="${gh}/vggt-object-tracking/tree/main/train">Tracking code</a>`]
 ];
 
@@ -70,18 +70,18 @@ const film = `<figure class="paddle">
 
 const home = `<div class="intro">
   <div><h1>Steven Yang</h1>
-  <p>I’m a computer science grad student at Columbia University working on physical AI. I build world models for robots, reconstruct 3D objects from video and train autonomous driving policies with reinforcement learning.</p>
-  <p class="previous">${adk}</p></div>
+  <p>I’m a computer science grad student at <a href="https://www.cs.columbia.edu/">Columbia University</a>. I train <a href="#r-corl-2026">world models</a> for robots, reconstruct <a href="#cube">3D objects</a> from video and use reinforcement learning to teach <a href="#car">driving policies</a> when to change course.</p>
+  <p class="previous">${adk}</p><nav class="reach" aria-label="Get in touch">${contact}</nav></div>
   ${earth}
 </div>
 <section><h2>Selected projects</h2>${selected()}${film}</section>
 <section><h2>Research papers</h2>${papers}</section>
 <section><h2>More research</h2>${more}</section>
 <section><h2>Experience</h2>
-<article class="entry"><h3>ML Engineering Lead <span class="org">· Stark Lab, UC Irvine</span></h3>
+<article class="entry"><h3>ML Engineering Lead <span class="org">· <a href="https://faculty.sites.uci.edu/starklab/">Stark Lab</a>, UC Irvine</span></h3>
 <p>I led five researchers using Python and CUDA to analyze terabytes of fMRI data. We modeled how activity in the hippocampus changes during spatial navigation.</p></article>
 <article class="entry"><h3>Section Leader <span class="org">· Stanford University</span></h3>
-<p>I taught sections of Probability for AI, covering probability, statistics and the math behind transformers.</p></article>
+<p>I taught sections of <a href="https://stanforddaily.com/2026/09/28/creators-of-code-in-place-champion-human-connection-in-two-new-courses/">Probability for AI</a>, covering probability, statistics and the math behind transformers.</p></article>
 <a class="more-work" href="/work/">More about my work →</a></section>
 <section><h2>Hackathons</h2>
 ${awards}</section>`;
@@ -115,9 +115,9 @@ const about = `<h1>About me</h1>
 <section><h2>About this site</h2><p>The globe on my homepage uses <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">the Black Marble</a> map of nighttime lights from 2016. Drag it to find your city, or use the arrow keys.</p></section>`;
 
 const roles = [
-  ['Section Leader · Stanford University','I taught a weekly section of Probability for AI, covering probability, statistics and the math behind transformers.'],
+  ['Section Leader · Stanford University','I taught a weekly section of <a href="https://stanforddaily.com/2026/09/28/creators-of-code-in-place-champion-human-connection-in-two-new-courses/">Probability for AI</a>, covering probability, statistics and the math behind transformers.'],
   ['Technical Product Manager · AI and ML Products',`I led three teams to build AI agents in Google Gemini using the <a href="https://adk.dev/">Google Agent Development Kit</a>. I also built evaluation datasets and regression tests for a dispute assistant serving more than seven million consumers.`],
-  ['Product Advisory Board · Databricks','I led discussions with industry partners in New York.'],
+  ['Product Advisory Board · <a href="https://www.databricks.com/">Databricks</a>','I led discussions with industry partners in New York.'],
   ['World Mechanics',`I reproduced a <a href="https://arxiv.org/abs/2602.07050">study of physics in video models</a> and extended it to test which internal changes steer V-JEPA 2’s forecasts. <a href="${gh}/jepa_physics">Code</a>`],
   ['Claude for Life Sciences Hackathon',`With medical and PhD students, I used 1,787 brain MRIs to study Alzheimer’s disease. <a href="${gh}/NeuroAD">NeuroAD</a> reached an AUC of 0.86 using MRI alone, with entire sites held out across 61 sites.`],
   ['ML Engineering Lead · Stark Lab, UC Irvine',`I used Python and CUDA to extract neural representations from terabytes of fMRI data, then modeled hippocampal activity during spatial navigation. I trained a team of five students in the <a href="https://faculty.sites.uci.edu/starklab/">lab</a>.`],

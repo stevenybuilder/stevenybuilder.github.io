@@ -10,7 +10,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Steven Yang — Research notes" href="/feed.xml">
 <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
-<link rel="stylesheet" href="/assets/profile.css?v=8268881c0c">
+<link rel="stylesheet" href="/assets/profile.css?v=5abc4083e3">
 <script defer src="/assets/earth.js?v=d3751af3b5"></script>
 <script defer src="/assets/site.js?v=b9b0db0fed"></script></head>
 <body class="portfolio home">
@@ -24,11 +24,14 @@
   </header>
 <main id="main"><div class="intro">
   <div><h1>Steven Yang</h1>
-  <p>I’m a computer science grad student at Columbia University working on physical AI. I build world models for robots, reconstruct 3D objects from video and train autonomous driving policies with reinforcement learning.</p>
-  <p class="previous">Previously, I led three teams to build AI agents in Google Gemini using the Google Agent Development Kit (<a href="https://adk.dev/">ADK</a>).</p></div>
+  <p>I’m a computer science grad student at <a href="https://www.cs.columbia.edu/">Columbia University</a>. I train <a href="#r-corl-2026">world models</a> for robots, reconstruct <a href="#cube">3D objects</a> from video and use reinforcement learning to teach <a href="#car">driving policies</a> when to change course.</p>
+  <p class="previous">Previously, I led three teams to build AI agents in <a href="https://venturebeat.com/business/experian-becomes-first-personal-finance-app-integrated-with-google-gemini">Google Gemini</a> using the <a href="https://adk.dev/">Google Agent Development Kit</a> (ADK).</p><nav class="reach" aria-label="Get in touch"><a href="mailto:stevenybusiness@gmail.com">Email</a><a href="https://github.com/stevenybuilder">GitHub</a><a href="https://www.linkedin.com/in/stevenyang99">LinkedIn</a><a href="https://x.com/stevenyangt">X</a></nav></div>
   <figure class="planet">
   <canvas width="760" height="760" role="slider" tabindex="0" aria-label="Rotate Earth, central longitude" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="-78" aria-describedby="earth-help"></canvas>
   <span class="skip" id="earth-help">Drag the globe or use the left and right arrow keys.</span>
+  <a class="orbiter" href="/assets/media/orbit.jpg" aria-label="View a robotic arm above Earth" title="A view from orbit">
+    <svg viewBox="0 0 54 36" aria-hidden="true"><g stroke="#9fcafa" stroke-width=".9" fill="#214465"><path d="M1 12h18v12H1zM35 12h18v12H35z"/><path d="M1 18h52M7 12v12m6 0V12m28 0v12m6 0V12M26 9V5M22 6h9"/><path fill="#bdd5e8" d="M21 11h12v14H21z"/><path fill="#819fb6" d="M23 26h8l-2 4h-4z"/></g></svg>
+  </a>
   <figcaption>Drag to rotate</figcaption>
 </figure>
 </div>
@@ -36,19 +39,19 @@
     <article class="project-row car" id="car">
       <div><div class="project-title"><h3><a href="https://stevenybuilder.github.io/driving-rl/">BADAS 3.0<span aria-hidden="true"> ↗</span></a></h3><span>Autonomous driving</span>
         <a class="source" aria-label="BADAS 3.0 source code on GitHub" href="https://github.com/stevenybuilder/driving-rl">Code</a></div>
-        <p>I fine-tuned the V-JEPA video encoder with GRPO and LoRA, raising open-loop PDMS by <strong>8.5 points</strong> on 3,397 held-out NAVSIM scenes. Batched CUDA scoring sped up training rounds <strong>12.4×</strong>.</p>
+        <p>I fine-tuned the V-JEPA video encoder with GRPO and LoRA, raising open-loop PDMS by <strong>8.5 points</strong> on 3,397 held-out NAVSIM scenes. <a href="https://stevenybuilder.github.io/driving-rl/#gpu">Batched CUDA scoring</a> sped up training rounds <strong>12.4×</strong>.</p>
       </div>
     </article>
     <article class="project-row flow" id="flow">
       <div><div class="project-title"><h3><a href="https://stevenybuilder.github.io/latent-grid-cfd/">PhysicsNeMo<span aria-hidden="true"> ↗</span></a></h3><span>Fluid simulation</span>
         <a class="source" aria-label="PhysicsNeMo source code on GitHub" href="https://github.com/stevenybuilder/fluid-dynamics-wm">Code</a></div>
-        <p>My 3D latent grid reduced temperature error by <strong>46%</strong> versus a UNet and <strong>67%</strong> versus a tuned Transolver across 192 held-out server rooms.</p>
+        <p>My <a href="https://github.com/stevenybuilder/fluid-dynamics-wm">3D latent grid</a> reduced temperature error by <strong>46%</strong> versus a UNet and <strong>67%</strong> versus a tuned Transolver across 192 held-out server rooms.</p>
       </div>
     </article>
     <article class="project-row cube" id="cube">
       <div><div class="project-title"><h3><a href="https://stevenybuilder.github.io/rgb-to-3d-asset/">VGGT-1B<span aria-hidden="true"> ↗</span></a></h3><span>3D reconstruction</span>
         <a class="source" aria-label="VGGT-1B source code on GitHub" href="https://github.com/stevenybuilder/rgb-to-3d-asset">Code</a></div>
-        <p>Adapting VGGT’s camera pose head for object tracking raised rotation accuracy within 30° <strong>from 68.9% to 82.7%</strong> on held-out HO-Cap video.</p>
+        <p>Adapting VGGT’s camera pose head for object tracking raised rotation accuracy within 30° <strong>from 68.9% to 82.7%</strong> on <a href="https://stevenybuilder.github.io/rgb-to-3d-asset/#rotation">held-out HO-Cap video</a>.</p>
       </div>
     </article><figure class="paddle">
   <video data-playback-rate="1" width="720" height="240" controls muted playsinline loop preload="none" poster="/assets/media/paddle.jpg" src="/assets/media/paddle.mp4" aria-label="A hand turns a paddle, alongside the hand and object masks and reconstructed mesh"></video>
@@ -70,10 +73,10 @@
   <article class="entry"><h3><a href="https://github.com/stevenybuilder/jepa_physics">Steering motion in V-JEPA 2</a></h3>
   <p>I isolated which video tokens control motion forecasts. The best late-layer intervention reduced directional error from <strong>92.1° to 11.3°</strong>.</p></article></section>
 <section><h2>Experience</h2>
-<article class="entry"><h3>ML Engineering Lead <span class="org">· Stark Lab, UC Irvine</span></h3>
+<article class="entry"><h3>ML Engineering Lead <span class="org">· <a href="https://faculty.sites.uci.edu/starklab/">Stark Lab</a>, UC Irvine</span></h3>
 <p>I led five researchers using Python and CUDA to analyze terabytes of fMRI data. We modeled how activity in the hippocampus changes during spatial navigation.</p></article>
 <article class="entry"><h3>Section Leader <span class="org">· Stanford University</span></h3>
-<p>I taught sections of Probability for AI, covering probability, statistics and the math behind transformers.</p></article>
+<p>I taught sections of <a href="https://stanforddaily.com/2026/09/28/creators-of-code-in-place-champion-human-connection-in-two-new-courses/">Probability for AI</a>, covering probability, statistics and the math behind transformers.</p></article>
 <a class="more-work" href="/work/">More about my work →</a></section>
 <section><h2>Hackathons</h2>
 <ul class="awards">

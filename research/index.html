@@ -10,7 +10,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Steven Yang — Research notes" href="/feed.xml">
 <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
-<link rel="stylesheet" href="/assets/profile.css?v=8268881c0c">
+<link rel="stylesheet" href="/assets/profile.css?v=5abc4083e3">
 
 <script defer src="/assets/site.js?v=b9b0db0fed"></script></head>
 <body class="portfolio research">
@@ -37,19 +37,19 @@
     <article class="project-row car" id="car">
       <div><div class="project-title"><h3><a href="https://stevenybuilder.github.io/driving-rl/">BADAS 3.0<span aria-hidden="true"> ↗</span></a></h3><span>Autonomous driving</span>
         <a class="source" aria-label="BADAS 3.0 source code on GitHub" href="https://github.com/stevenybuilder/driving-rl">Code</a></div>
-        <p>I fine-tuned the V-JEPA video encoder with GRPO and LoRA, raising open-loop PDMS by <strong>8.5 points</strong> on 3,397 held-out NAVSIM scenes. Batched CUDA scoring sped up training rounds <strong>12.4×</strong>.</p><p>I modified BADAS to update its trajectory only when a different maneuver ranked first. On 210 WorldEngine development scenes with reactive traffic, closed-loop PDMS rose 70% versus replanning every 0.5 seconds.</p>
+        <p>I fine-tuned the V-JEPA video encoder with GRPO and LoRA, raising open-loop PDMS by <strong>8.5 points</strong> on 3,397 held-out NAVSIM scenes. <a href="https://stevenybuilder.github.io/driving-rl/#gpu">Batched CUDA scoring</a> sped up training rounds <strong>12.4×</strong>.</p><p>I modified BADAS to update its trajectory only when a different maneuver ranked first. On 210 WorldEngine development scenes with reactive traffic, closed-loop PDMS rose 70% versus replanning every 0.5 seconds.</p>
       </div>
     </article>
     <article class="project-row flow" id="flow">
       <div><div class="project-title"><h3><a href="https://stevenybuilder.github.io/latent-grid-cfd/">PhysicsNeMo<span aria-hidden="true"> ↗</span></a></h3><span>Fluid simulation</span>
         <a class="source" aria-label="PhysicsNeMo source code on GitHub" href="https://github.com/stevenybuilder/fluid-dynamics-wm">Code</a></div>
-        <p>My 3D latent grid reduced temperature error by <strong>46%</strong> versus a UNet and <strong>67%</strong> versus a tuned Transolver across 192 held-out server rooms.</p><p>At the same training budget, mean absolute error fell from 0.421 °C to 0.229 °C. The grid beat the UNet in 191 of 192 rooms.</p>
+        <p>My <a href="https://github.com/stevenybuilder/fluid-dynamics-wm">3D latent grid</a> reduced temperature error by <strong>46%</strong> versus a UNet and <strong>67%</strong> versus a tuned Transolver across 192 held-out server rooms.</p><p>At the same training budget, mean absolute error fell from 0.421 °C to 0.229 °C. The grid beat the UNet in 191 of 192 rooms.</p>
       </div>
     </article>
     <article class="project-row cube" id="cube">
       <div><div class="project-title"><h3><a href="https://stevenybuilder.github.io/rgb-to-3d-asset/">VGGT-1B<span aria-hidden="true"> ↗</span></a></h3><span>3D reconstruction</span>
         <a class="source" aria-label="VGGT-1B source code on GitHub" href="https://github.com/stevenybuilder/rgb-to-3d-asset">Code</a></div>
-        <p>Adapting VGGT’s camera pose head for object tracking raised rotation accuracy within 30° <strong>from 68.9% to 82.7%</strong> on held-out HO-Cap video.</p><p>I fine-tuned the tracker on 857 simulated clips. On HOT3D, tracking accuracy rose from 62.8% to 71.0%. In the reconstruction model, distilling the image encoder reduced its size by 71%, from 609 MB to 175 MB. <a href="https://github.com/stevenybuilder/vggt-object-tracking/tree/main/train">Tracking code</a></p>
+        <p>Adapting VGGT’s camera pose head for object tracking raised rotation accuracy within 30° <strong>from 68.9% to 82.7%</strong> on <a href="https://stevenybuilder.github.io/rgb-to-3d-asset/#rotation">held-out HO-Cap video</a>.</p><p>I fine-tuned the tracker on 857 simulated clips. On HOT3D, tracking accuracy rose from 62.8% to 71.0%. In the reconstruction model, distilling the image encoder reduced its size by 71%, from 609 MB to 175 MB. <a href="https://github.com/stevenybuilder/vggt-object-tracking/tree/main/train">Tracking code</a></p>
       </div>
     </article></section>
 <section><h2>More research</h2><article class="entry" id="r-changing-a-robot-s-mind"><h3><a href="/pick-it-up/">Instruction following in π0.5</a></h3>
