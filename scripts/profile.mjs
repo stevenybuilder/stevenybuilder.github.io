@@ -83,7 +83,7 @@ const home = `<div class="intro">
 <section><h2>Research papers</h2>${papers}</section>
 <section><h2>More research</h2>${more}</section>
 <section><h2>Background</h2>
-<p>I got interested in memory while studying how people navigate virtual worlds in UC Irvine’s Stark Lab. These days I also teach probability for AI at Stanford.</p>
+<p>I got interested in memory while studying how people navigate virtual worlds in UC Irvine’s Stark Lab. I also taught sections of Stanford’s Probability for AI.</p>
 ${awards}<a href="/work/">More about my work →</a></section>`;
 
 const research = `<h1>Research</h1>
@@ -115,7 +115,7 @@ const about = `<h1>About me</h1>
 <section><h2>About this site</h2><p>The globe on my homepage uses <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">the Black Marble</a> map of nighttime lights from 2016. Drag it to find your city, or use the arrow keys.</p></section>`;
 
 const roles = [
-  ['Stanford University','Oct 2026 – present','I teach a weekly section of Probability for AI, covering probability, statistics and the math behind transformers.'],
+  ['Stanford University','2026','I taught a weekly section of Probability for AI, covering probability, statistics and the math behind transformers.'],
   ['AI and machine learning products','Oct 2021 – Oct 2026',`I led three teams to build AI agents in Google Gemini using the <a href="https://adk.dev/">Google Agent Development Kit</a>. I also built evaluation datasets and regression tests for a dispute assistant serving more than seven million consumers.`],
   ['Databricks','Apr – Oct 2026','I served on the Product Advisory Board in New York.'],
   ['World Mechanics','Sep 2026',`I reproduced a <a href="https://arxiv.org/abs/2602.07050">study of physics in video models</a> and extended it to test which internal changes steer V-JEPA 2’s forecasts. <a href="${gh}/jepa_physics">Code</a>`],
