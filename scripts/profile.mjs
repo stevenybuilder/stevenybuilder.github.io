@@ -3,7 +3,7 @@ import {earth, icon} from './art.mjs';
 const gh = 'https://github.com/stevenybuilder';
 const site = 'https://stevenybuilder.github.io';
 const adk = 'Previously, I led three teams to build AI agents in Google Gemini using the Google Agent Development Kit (<a href="https://adk.dev/">ADK</a>).';
-const contact = `<a href="mailto:stevenybusiness@gmail.com">Email</a><a href="${gh}">GitHub</a><a href="https://www.linkedin.com/in/stevenyang99">LinkedIn</a><a href="https://x.com/stevenytechs">X</a>`;
+const contact = `<a href="mailto:stevenybusiness@gmail.com">Email</a><a href="${gh}">GitHub</a><a href="https://www.linkedin.com/in/stevenyang99">LinkedIn</a><a href="https://x.com/stevenyangt">X</a>`;
 
 export function header(nav, report) {
   const links = [['home','Home'],['research','Research'],['writing','Writing'],['about','About']];
