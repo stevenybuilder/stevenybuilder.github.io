@@ -1,4 +1,4 @@
-import {earth, icon} from './art.mjs';
+import {earth} from './art.mjs';
 
 const gh = 'https://github.com/stevenybuilder';
 const site = 'https://stevenybuilder.github.io';
@@ -8,13 +8,11 @@ const contact = `<a href="mailto:stevenybusiness@gmail.com">Email</a><a href="${
 export function header(nav, report) {
   const links = [['home','Home'],['research','Research'],['writing','Writing'],['about','About']];
   return `<header class="mast">
-    <a class="handle" href="/" aria-label="Steven Yang, home">${icon('bot')}<span>stevenybuilder</span></a>
+    <a class="handle" href="/" aria-label="Steven Yang, home"><span>stevenybuilder</span></a>
     <nav aria-label="Main">${links.map(([slug,label])=>`<a href="${slug==='home'?'/':'/'+slug+'/'}" ${nav===slug?'aria-current="page"':''}>${label}</a>`).join('')}</nav>
-    <a class="github" href="${gh}" aria-label="GitHub profile"><img src="/assets/icons/github.svg" alt="" width="19" height="19"></a>
+    <a class="github" href="${gh}" aria-label="GitHub profile">GitHub</a>
 ${report?'':`<button class="theme" type="button" aria-label="Change color theme" hidden>
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-    <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
-    <path class="moon" d="M21 14A9.3 9.3 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg></button>`}
+    Light</button>`}
   </header>`;
 }
 
@@ -22,20 +20,19 @@ export const footer = `<footer class="foot"><span>© 2026 Steven Yang</span><nav
 
 const projects = [
   ['car','BADAS 3.0','Autonomous driving','driving-rl','driving-rl',
-    'I sped up GRPO training rounds <strong>12.4×</strong> by scoring driving trajectories in parallel on the GPU with CUDA. Each round took 39.5 seconds, down from 490.5.',
-    'Every one of the 204,876 scores matched the CPU reference within 6 × 10⁻⁸. The driving policy improved from 81.37 to 89.87 PDMS across 3,397 held-out NAVSIM scenes.'],
+    'I fine-tuned the V-JEPA video encoder with GRPO and LoRA, raising open-loop PDMS by <strong>8.5 points</strong> on 3,397 held-out NAVSIM scenes. Batched CUDA scoring sped up training rounds <strong>12.4×</strong>.',
+    'I modified BADAS to update its trajectory only when a different maneuver ranked first. On 210 WorldEngine development scenes with reactive traffic, closed-loop PDMS rose 70% versus replanning every 0.5 seconds.'],
   ['flow','PhysicsNeMo','Fluid simulation','latent-grid-cfd','fluid-dynamics-wm',
-    'I trained a 3D latent grid to predict airflow and temperature. It cut temperature error by <strong>46%</strong> compared with a UNet across 192 held-out server rooms.',
+    'My 3D latent grid reduced temperature error by <strong>46%</strong> versus a UNet and <strong>67%</strong> versus a tuned Transolver across 192 held-out server rooms.',
     'At the same training budget, mean absolute error fell from 0.421 °C to 0.229 °C. The grid beat the UNet in 191 of 192 rooms.'],
   ['cube','VGGT-1B','3D reconstruction','rgb-to-3d-asset','rgb-to-3d-asset',
-    'I adapted a camera pose model to track objects turning in a hand. On held-out HO-Cap video, the share of frames within 30° of the true rotation rose <strong>from 68.9% to 82.7%</strong>.',
+    'Adapting VGGT’s camera pose head for object tracking raised rotation accuracy within 30° <strong>from 68.9% to 82.7%</strong> on held-out HO-Cap video.',
     `I fine-tuned the tracker on 857 simulated clips. On HOT3D, tracking accuracy rose from 62.8% to 71.0%. In the reconstruction model, distilling the image encoder reduced its size by 71%, from 609 MB to 175 MB. <a href="${gh}/vggt-object-tracking/tree/main/train">Tracking code</a>`]
 ];
 
 function selected(extended=false) {
   return projects.map(([id,name,field,report,repo,summary,detail])=>`
     <article class="project-row ${id}" id="${id}">
-      ${icon(id)}
       <div><div class="project-title"><h3><a href="${site}/${report}/">${name}<span aria-hidden="true"> ↗</span></a></h3><span>${field}</span>
         <a class="source" aria-label="${name} source code on GitHub" href="${gh}/${repo}">Code</a></div>
         <p>${summary}</p>${extended?`<p>${detail}</p>`:''}
@@ -45,22 +42,20 @@ function selected(extended=false) {
 
 const papers = `
   <article class="entry" id="r-corl-2026">
-    <h3><small>CoRL 2026</small><a href="https://github.com/corl2026-memory/corl2026-memory.github.io/blob/main/papers/051.pdf">MemJEPA</a></h3>
-    <div class="venue">Memory for Robot Foundation Models</div>
-    <p>How does a robot keep track of its arm when it disappears from view? I trained a recurrent world model that raised success under occlusion from <strong>13% to 78%</strong> across reaching, pushing and navigation.</p>
+    <h3 class="paper"><b>CoRL 2026</b> · <a href="https://github.com/corl2026-memory/corl2026-memory.github.io/blob/main/papers/051.pdf">MemJEPA</a><span>Memory for Robot Foundation Models</span></h3>
+    <p>I trained a recurrent world model to predict the robot’s state under occlusion. Planning success rose from <strong>13% to 78%</strong> across reaching, pushing and navigation.</p>
   </article>
   <article class="entry" id="r-neurips-2026">
-    <h3><small>NeurIPS 2026</small><a href="${gh}/jepa_steering">Second-Read Divergence</a></h3>
-    <div class="venue">Long-Context Foundation Models</div>
-    <p>A planner can predict the same next state and still choose a different action. I traced the difference to how it reads past actions a second time.</p>
+    <h3 class="paper"><b>NeurIPS 2026</b> · <a href="${gh}/jepa_steering">Second-Read Divergence</a><span>Long-Context Foundation Models</span></h3>
+    <p>JEPA-WM selected different actions despite identical next-state predictions. I traced the divergence to a second read of the action history and recovered all <strong>200 reference plans</strong> by editing both reads.</p>
   </article>`;
 
-const more = `<article class="entry" id="r-changing-a-robot-s-mind"><h3><a href="/pick-it-up/">Changing a robot’s mind</a></h3>
-  <p>I changed how π0.5 represented the scene to get a robot to pick up the right object. Edits in late layers worked in <strong>18 of 20</strong> simulated trials. The same edits in early layers never worked.</p></article>
+const more = `<article class="entry" id="r-changing-a-robot-s-mind"><h3><a href="/pick-it-up/">Instruction following in π0.5</a></h3>
+  <p>Replacing image-token states in late transformer layers restored task completion in <strong>18 of 20</strong> LIBERO trials with conflicting instructions, compared with 0 of 20 for early layers.</p></article>
   <article class="entry"><h3><a href="${gh}/memory-maze-rl">Memory Maze RL</a></h3>
-  <p>What should an agent remember on its way through a maze? I compared a policy that delays writing to memory with an LSTM on long navigation tasks.</p></article>
+  <p>I trained a navigation policy that pairs visual features with observations 16 steps later. I compared it against an LSTM with the same visual encoder architecture using asynchronous PPO across 96 environments.</p></article>
   <article class="entry"><h3><a href="${gh}/jepa_physics">Steering motion in V-JEPA 2</a></h3>
-  <p>I changed a video model’s prediction of where an object would move. The best late-layer edit brought the forecast from 92.1° off target to 11.3°.</p></article>`;
+  <p>I isolated which video tokens control motion forecasts. The best late-layer intervention reduced directional error from <strong>92.1° to 11.3°</strong>.</p></article>`;
 
 const awards = `<ul class="awards">
   <li><b>Google DeepMind Hackathon</b> · Best Use of DigitalOcean for <a href="${gh}/ai-meeting-autopilot">AI Meeting Autopilot</a> (2026)</li>
@@ -83,20 +78,20 @@ const home = `<div class="intro">
 <section><h2>Research papers</h2>${papers}</section>
 <section><h2>More research</h2>${more}</section>
 <section><h2>Background</h2>
-<p>I got interested in memory while studying how people navigate virtual worlds in UC Irvine’s Stark Lab. I also taught sections of Stanford’s Probability for AI.</p>
+<p>I previously studied spatial navigation and memory in UC Irvine’s Stark Lab and taught sections of Stanford’s Probability for AI.</p>
 ${awards}<a href="/work/">More about my work →</a></section>`;
 
 const research = `<h1>Research</h1>
-<p>What does a model need to remember to make a good decision? I study that question in robots, driving policies and video models.</p>
+<p>I study how memory and visual representations affect planning in robot policies and predictive world models.</p>
 <section><h2>Papers</h2>${papers}</section>
 <section><h2>Selected projects</h2>${selected(true)}</section>
 <section><h2>More research</h2>${more}</section>`;
 
 const posts = [
-  ['/pick-it-up/','Changing a robot’s mind','Watch the same simulated robot follow two different instructions after a change inside its vision model.','π0.5 interpretability robotics VLA LIBERO'],
+  ['/pick-it-up/','Instruction following in π0.5','Isolating the image representations that control a vision-language-action policy in simulation.','π0.5 interpretability robotics VLA LIBERO'],
   [site+'/driving-rl/','Training a driving policy with BADAS 3.0','Where the time goes in a GRPO round, and how I checked that the GPU scored every trajectory correctly.','autonomous driving reinforcement learning NAVSIM CUDA'],
   [site+'/latent-grid-cfd/','A latent grid for fluid dynamics','What a single training recipe learns about server rooms, aircraft and turbulent wakes.','PhysicsNeMo CFD simulation physics'],
-  [site+'/rgb-to-3d-asset/','From RGB video to a 3D asset','How to recover an object’s shape when the hand turning it keeps getting in the way.','VGGT tracking computer vision 3D reconstruction']
+  [site+'/rgb-to-3d-asset/','From RGB video to a 3D asset','Tracking object rotation under hand occlusion and reconstructing a textured mesh from RGB video.','VGGT tracking computer vision 3D reconstruction']
 ];
 const writing = `<h1>Writing</h1>
 <label for="post-search">Search my research notes</label>

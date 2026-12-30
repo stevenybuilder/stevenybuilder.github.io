@@ -16,3 +16,5 @@ For browser checks, install playwright-core and Google Chrome, then run the foll
 The π0.5 article lives in content/pick-it-up.html. Its figures use recorded experiment data. Downloadable data and source hashes live in assets/data/. Robot clips come from the archived recordings. See the [experiment code](https://github.com/stevenybuilder/mechinterp-vla).
 
 To regenerate the article assets from the research archive, install NumPy, Matplotlib and FFmpeg and run python3 scripts/prepare_assets.py /path/to/research-archive. The archive is optional for ordinary site builds.
+
+The background photograph of Canadarm2 is [ISS060-E-007151](https://www.nasa.gov/image-article/tip-of-canadarm2-robotic-arm-seemingly-stares-camera/), photographed aboard the International Space Station in July 2019. Image credit NASA.

@@ -1,5 +1,5 @@
 import {header,footer,pages} from './profile.mjs';
-import {icon} from './art.mjs';
+import {sky} from './art.mjs';
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
@@ -38,9 +38,10 @@ function page(title,description,body,route='',nav=''){
 <link rel="alternate" type="application/rss+xml" title="Steven Yang — Research notes" href="/feed.xml">
 ${report?'<link rel="stylesheet" href="/assets/site.css">':`<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>`}
 <link rel="stylesheet" href="/assets/profile.css?v=${styles}">
-${nav==='home'?`<script defer src="/assets/earth.js?v=${globe}"></script>`:''}
+<script defer src="/assets/earth.js?v=${globe}"></script>
 <script defer src="/assets/site.js"></script></head>
 <body class="${report?'report':'portfolio '+nav}">
+<div aria-hidden="true" class="backdrop"><div class="stars"></div><canvas class="horizon" width="760" height="760"></canvas><div class="orbital-arm"></div></div>
 <a class="skip" href="#main">Skip to content</a>
 ${header(nav,report)}
 ${body}
@@ -58,7 +59,7 @@ for(const [nav,title,description,content] of pages){
  const route=nav==='home'?'':nav+'/';
  out(route+'index.html',page(title,description,`<main id="main">${content}</main>`,route,nav));
 }
-out('assets/favicon.svg',icon('bot').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replaceAll('currentColor','#629ce5'));
+out('assets/stars.svg',sky);
 out('404.html',page('Page not found','This page could not be found.',`<main id="main" class="simple-page"><h1>Page not found</h1><p>That address doesn’t point to a page here.</p><p><a href="/">Back to the homepage →</a></p></main>`));
 out('feed.xml',`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Steven Yang — Research notes</title><link>${base}/</link><description>Notes on robotics, computer vision and model training.</description><language>en</language><item><title>${postTitle}</title><link>${base}/pick-it-up/</link><guid>${base}/pick-it-up/</guid><pubDate>Sat, 05 Sep 2026 12:00:00 GMT</pubDate><description>Broad image-state edits redirect π0.5 robot rollouts. Smaller edits struggle to reproduce the effect.</description></item></channel></rss>`);
 out('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['','work/','research/','about/','writing/','pick-it-up/'].map(p=>`<url><loc>${base}/${p}</loc></url>`).join('')}</urlset>`);

@@ -21,6 +21,7 @@ const theme = $('.theme');
 if (theme) {
   const root = document.documentElement;
   function syncTheme(){
+    theme.textContent = root.dataset.theme==='light'?'Dark':'Light';
     theme.setAttribute('aria-label', root.dataset.theme==='light'?'Use dark theme':'Use light theme');
   }
   theme.hidden = false;

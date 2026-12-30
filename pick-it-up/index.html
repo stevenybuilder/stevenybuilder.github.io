@@ -10,15 +10,16 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Steven Yang — Research notes" href="/feed.xml">
 <link rel="stylesheet" href="/assets/site.css?v=01a97c13b4">
-<link rel="stylesheet" href="/assets/profile.css?v=753e698fcf">
-
-<script defer src="/assets/site.js?v=9544caf589"></script></head>
+<link rel="stylesheet" href="/assets/profile.css?v=3bb855ba60">
+<script defer src="/assets/earth.js?v=8e8c6b52d3"></script>
+<script defer src="/assets/site.js?v=b9b0db0fed"></script></head>
 <body class="report">
+<div aria-hidden="true" class="backdrop"><div class="stars"></div><canvas class="horizon" width="760" height="760"></canvas><div class="orbital-arm"></div></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast">
-    <a class="handle" href="/" aria-label="Steven Yang, home"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="10"/><path d="M6 16c-9 10-2 11 11 4S34 5 25 8"/><circle cx="23" cy="8" r="2.5" fill="currentColor" stroke="none"/></svg><span>stevenybuilder</span></a>
+    <a class="handle" href="/" aria-label="Steven Yang, home"><span>stevenybuilder</span></a>
     <nav aria-label="Main"><a href="/" >Home</a><a href="/research/" >Research</a><a href="/writing/" aria-current="page">Writing</a><a href="/about/" >About</a></nav>
-    <a class="github" href="https://github.com/stevenybuilder" aria-label="GitHub profile"><img src="/assets/icons/github.svg" alt="" width="19" height="19"></a>
+    <a class="github" href="https://github.com/stevenybuilder" aria-label="GitHub profile">GitHub</a>
 
   </header>
 <main id="main"><header class="post-header"><h1>Changing a robot’s mind</h1><p class="post-subtitle">Pick It Up: Does π0.5 Have an Editable Instruction Following Circuit?</p><div class="post-meta"><span>Steven Yang</span><span>·</span><time datetime="2026-09-05">September 5, 2026</time></div><div class="tags"><a href="/writing/?q=interpretability">interpretability</a><a href="/writing/?q=robotics">robotics</a><a href="/writing/?q=VLA">VLA</a></div><div class="post-actions"><a href="https://github.com/stevenybuilder/mechinterp-vla">Code & data ↗</a><a href="#rollouts">Watch the robots ↓</a><a href="#appendix">Supporting figures ↓</a></div></header><details class="mobile-toc"><summary>In this report</summary><nav><a href="#question">The question</a><a href="#importance">Why it matters</a><a href="#rollouts">Finding 1: Image-state control</a><a href="#language">Finding 2: Readable instructions</a><a href="#background">Background</a><a href="#geometry">Representation geometry</a><a href="#limitations">Future directions</a><a href="#appendix">Supporting figures</a><a href="#references">Code & references</a></nav></details><div class="post-layout"><article class="post-body"><div class="article-intro"><figure class="figure opening-film"><video data-playback-rate="1" id="opening-video" muted playsinline loop preload="metadata" poster="/assets/media/repair-hd.jpg"><source src="/assets/media/repair-hd.mp4" type="video/mp4"></video></figure><section id="question"><div class="prose"><h2>What problem am I trying to solve?</h2></div><div class="prose"><p data-report-verbatim>I investigated whether there is an instruction following pathway for the instructions given to Vision Language Action (VLA) models and if it can be edited to influence real world behavior. This model biology question was inspired by Othello (<a href="https://arxiv.org/abs/2309.00941">Nanda et al.</a>), especially using a model native coordinate system to solve for a hidden world state (latent space or variable). While the original paper intervened in the residual stream of a custom Transformer to predict the next move on boards, we edited the VLA’s image token positions to redirect a robot’s simulated behavior.</p><p data-report-verbatim>I hypothesized that fine-grained LLM style steering can successfully be applied to VLAs to change high level robot actions.</p></div></section></div>

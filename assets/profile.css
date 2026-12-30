@@ -20,14 +20,9 @@
 .mast nav,.foot nav { gap:25px }
 .mast a,.foot a { text-decoration:none }
 .mast .handle { margin-right:auto; gap:9px; color:var(--bright); font-weight:600; font-size:17px; letter-spacing:-.4px }
-.handle svg { color:var(--link); width:34px; height:34px }
 .mast [aria-current] { color:var(--bright); font-weight:600 }
-.github img { display:block; filter:var(--icon) }
-.theme { border:none; background:transparent; padding:5px; margin:0 -5px 0 -12px; color:inherit; cursor:pointer }
+.theme { border:none; background:transparent; padding:0; margin:0; font:inherit; color:inherit; cursor:pointer }
 .theme:hover { color:var(--bright) }
-.theme svg { display:block }
-.moon,[data-theme="light"] .sun { display:none }
-[data-theme="light"] .moon { display:block }
 .foot { margin-top:72px; padding:28px 0 42px; justify-content:space-between; border-top:1px solid var(--edge) }
 .portfolio main { margin-top:56px; min-height:65vh }
 .portfolio:not(.home) main { max-width:755px }
@@ -54,10 +49,6 @@
 .planet figcaption { margin-top:16px; text-align:center; color:var(--dim); font-size:12px }
 .home .intro+section { margin-top:24px }
 .project-row,.entry { padding:21px 0; border-bottom:1px solid var(--edge) }
-.project-row { display:grid; grid-template-columns:37px 1fr; gap:16px }
-.project-row>svg { margin-top:3px; color:var(--link) }
-.flow>svg { color:var(--sun) }
-.cube>svg { color:var(--ice) }
 .project-title,.entry h3 { display:flex; flex-wrap:wrap; align-items:baseline; gap:5px 14px }
 .project-title>span,.venue,.project-title .source,.entry small { font-size:15px; color:var(--dim); font-weight:400; letter-spacing:0 }
 .project-title .source { margin-left:auto }
@@ -65,7 +56,6 @@
 .project-title h3 span { color:var(--dim); font-weight:400; font-size:16px }
 .entry p,.project-row p { margin-top:7px; max-width:78ch }
 .venue { margin:4px 0 }
-.entry small { min-width:111px; font-weight:600; color:var(--link) }
 .paddle { margin:25px auto 0; max-width:720px }
 .paddle video { border-radius:8px; width:100%; height:auto; display:block }
 .paddle figcaption { display:flex; justify-content:space-between; font-size:14px; margin-top:9px; color:var(--dim); flex-wrap:wrap; gap:4px }
@@ -96,21 +86,56 @@
   .intro .previous { font-size:15px }
   .portfolio h2 { font-size:23px }
   .project-row { position:relative; display:block; padding:18px 0 }
-  .project-row>svg { position:absolute; top:15px; width:25px; height:25px }
-  .project-title { padding-left:35px; align-items:center; gap:3px 9px }
+  .project-title { align-items:center; gap:3px 9px }
   .project-title>span { order:4; width:100%; font-size:14px }
   .portfolio h3,.portfolio .entry h2 { font-size:19px }
   .project-row p { margin-top:9px }
   .portrait { width:33%; margin:6px 0 14px 16px }
-  .entry small { width:100% }
 }
-.planet .space,.planet .orbit { position:absolute; width:136%; top:-8%; left:-18%; pointer-events:none; color:#a1c5ec }
-.planet .space { z-index:-1 }
-[data-theme=light] .planet .orbit,[data-theme=light] .planet .space { color:#6188b0 }
-@media(max-width:1100px) {
-  .planet .space,.planet .orbit { width:118%; left:-9%; top:-1.3% }
+.portfolio,.report { isolation:isolate }
+.backdrop { background:var(--bg); position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:-1; --fade:0; --transit:0 }
+.stars {
+  position:absolute; inset:0 0 -120px; background:url(/assets/stars.svg) repeat;
+  mask-image:linear-gradient(to right,#000, #000b max(3%,50% - 470px),#0003 max(14%,50% - 370px),#0003 min(86%,50% + 370px),#000b min(97%,50% + 470px),#000);
+  transform:translateY(var(--drift,0px))
 }
-@media(max-width:680px) {
-  .planet .space,.planet .orbit { width:122%; left:-11%; top:-3% }
-  .planet .orbit path { stroke-width:2px }
+.horizon {
+  position:absolute; top:51%; left:calc(50% + 525px); width:clamp(720px,68vw,1280px);
+  max-width:none; transform:translate(-50%,-50%); opacity:calc(.76 * var(--fade));
+  border-radius:50%; box-shadow:-7px -8px 46px #4987fa44;
+  mask-image:linear-gradient(90deg,#0002 0%,#0003 23%,#0004 35%,#000 58%)
+}
+.orbital-arm {
+  position:absolute; left:0; top:39%; width:clamp(135px,19vw,410px); aspect-ratio:.94;
+  background:url(/assets/media/orbit.jpg) left 62% / 380% auto no-repeat;
+  mask-image:radial-gradient(ellipse 97% 52% at 0 50%,#000 68%,transparent);
+  mix-blend-mode:screen; opacity:calc(.45 * var(--transit));
+  transform:translateX(calc((var(--transit) - 1) * 30%))
+}
+[data-theme=light] .stars,.report .stars { filter:invert(1); opacity:.6 }
+[data-theme=light] .horizon,.report .horizon { opacity:calc(.055 * var(--fade)) }
+[data-theme=light] .orbital-arm,.report .orbital-arm { display:none }
+.entry .paper { display:block; font-size:18px; line-height:1.55; letter-spacing:-.012em; color:var(--dim); font-weight:400 }
+.paper b { white-space:nowrap }
+.entry .paper a { color:var(--link); font-weight:500; white-space:nowrap }
+.paper span::before { content:" · " }
+.planet canvas:focus:not(:focus-visible) { outline:none }
+.portfolio .project-row p { max-width:82ch }
+@media (max-width:1280px) {
+  .horizon { left:95%; opacity:calc(.31 * var(--fade)) }
+  .orbital-arm { opacity:calc(.18 * var(--transit)) }
+}
+@media (max-width:850px){
+  .horizon { width:110vw; left:100%; opacity:calc(.22 * var(--fade)) }
+  .orbital-arm { opacity:calc(.11 * var(--transit)) }
+  .paper span { display:block; font-size:15px; margin-top:2px }
+  .paper span::before { content:none }
+  .entry .paper { font-size:17px }
+}
+@media (max-width:680px){
+  .mast { gap:12px 14px; font-size:14px }
+  .mast .handle { font-size:16px }
+  .entry .paper { font-size:16px }
+  .entry .paper a { white-space:normal }
+  .entry .paper b { white-space:normal }
 }
