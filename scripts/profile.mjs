@@ -102,7 +102,7 @@ const home = `<div class="intro">
 <section><h2>Experience</h2>
 <article class="entry"><h3>ML Engineering Lead <span class="org">· <a href="https://faculty.sites.uci.edu/starklab/">Stark Lab</a>, UC Irvine</span></h3>
 <p>I led five researchers using Python and CUDA to analyze terabytes of fMRI data. We modeled how activity in the hippocampus changes during spatial navigation.</p></article>
-<article class="entry"><h3>Section Leader <span class="org">· Stanford University</span></h3>
+<article class="entry"><h3>Section Leader <span class="org">· <a href="https://www.stanford.edu/">Stanford University</a></span></h3>
 <p>I taught sections of <a href="https://stanforddaily.com/2026/09/28/creators-of-code-in-place-champion-human-connection-in-two-new-courses/">Probability for AI</a>, covering probability, statistics and the math behind transformers.</p></article>
 <a class="more-work" href="/work/">More about my work →</a></section>
 <section><h2>Hackathons</h2>
@@ -119,7 +119,7 @@ const research = `<h1>Research</h1>
 const roles = [
   ['ML Engineering Lead','<a href="https://faculty.sites.uci.edu/starklab/">Stark Lab</a> · UC Irvine','I led five researchers building Python and CUDA tools to denoise terabytes of fMRI scans. We studied how the hippocampus represents a person’s location as they navigate virtual environments.'],
   ['Technical Product Manager','AI and ML Products','I led three teams building AI agents in <a href="https://venturebeat.com/business/experian-becomes-first-personal-finance-app-integrated-with-google-gemini">Google Gemini</a>. For an assistant serving 7M+ consumers, I turned expert reviews into regression tests for each model release.'],
-  ['Section Leader','Stanford University','I taught weekly sections of <a href="https://stanforddaily.com/2026/09/28/creators-of-code-in-place-champion-human-connection-in-two-new-courses/">Probability for AI</a>, covering probability, statistics and the math behind transformers.'],
+  ['Section Leader','<a href="https://www.stanford.edu/">Stanford University</a>','I taught weekly sections of <a href="https://stanforddaily.com/2026/09/28/creators-of-code-in-place-champion-human-connection-in-two-new-courses/">Probability for AI</a>, covering probability, statistics and the math behind transformers.'],
   ['Product Advisory Board','<a href="https://www.databricks.com/">Databricks</a>','I led discussions with industry partners in New York.']
 ];
 const work = `<h1>Work and teaching</h1>
