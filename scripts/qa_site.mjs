@@ -30,7 +30,7 @@ try {
       assert.equal(await page.locator('#more').count(),0);
       assert.equal(await page.locator('.relay').count(),3);
       assert.equal(await page.locator('.relay[data-pending]').count(),0);
-      assert.equal(await page.locator('.rover').isDisabled(),true);
+      assert.equal(await page.locator('.rover').getAttribute('aria-label'),'Play rover once');
       const planet=page.locator('.planet canvas');
       await planet.press('ArrowRight');
       await page.waitForSelector('canvas[aria-valuenow="-68"]');
@@ -74,12 +74,13 @@ try {
     assert.equal(await position(),paused);
     await trigger();
     await scene.waitForFunction(()=>document.querySelectorAll('.relay[data-pending]').length===1);
-    await scene.waitForSelector('.rover[aria-label="Replay satellite connections"]');
-    assert.equal(await scene.locator('.relay[data-pending]').count(),0);
+    await scene.waitForFunction(()=>document.querySelectorAll('.relay[data-pending]').length===0);
     assert.notEqual(await position(),paused);
-    await trigger();
-    assert.equal(await scene.locator('.relay[data-pending]').count(),3);
-    console.log(width,'satellite links, pause and replay passed');
+    const rightEdge=(await scene.locator('.vehicle').boundingBox()).x;
+    await scene.waitForFunction(()=>document.querySelectorAll('.relay[data-pending]').length===3);
+    assert.ok((await scene.locator('.vehicle').boundingBox()).x < rightEdge-150);
+    await scene.waitForFunction(()=>document.querySelectorAll('.relay[data-pending]').length===2);
+    console.log(width,'satellite links, pause, return and second pass verified');
     await scene.close();
   }));
   assert.deepEqual(errors,[]);

@@ -153,7 +153,6 @@
 }
 .rover { position:absolute; right:0; top:0; width:min(54%,460px); aspect-ratio:480/86; min-height:44px; appearance:none; border:0; padding:0; color:var(--link); background:none; cursor:pointer; touch-action:manipulation }
 .rover svg { display:block; width:100%; position:absolute; bottom:0 }
-.rover:disabled { cursor:default; opacity:1 }
 .rover:focus:not(:focus-visible) { outline:none }
 .rover .relay { color:var(--ice) }
 .rover .relay[data-pending] { color:var(--dim); opacity:.64 }
