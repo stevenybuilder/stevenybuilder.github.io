@@ -69,8 +69,8 @@ const more = `<article class="entry" id="r-changing-a-robot-s-mind"><h3><a href=
 
 const awards = `<ul class="awards">
   <li><b>Google DeepMind Hackathon</b> · Best Use of DigitalOcean for <a href="${gh}/ai-meeting-autopilot">AI Meeting Autopilot</a></li>
-  <li><b>AI Valley Robotics &amp; Hardware Hackathon</b> · Convex Challenge Winner — Built a vision-guided ESP32 robotic arm to dispense medication</li>
-  <li><b>Intuit AI/ML Hackathon</b> · Used Markov chains to predict loan defaults and placed 2nd on the hidden test set.</li>
+  <li><b>AI Valley Robotics &amp; Hardware Hackathon</b> · Convex Challenge Winner · Vision-guided ESP32 pill dispenser</li>
+  <li><b>Intuit AI/ML Hackathon</b> · Won 2nd place based on hidden model performance</li>
 </ul>`;
 
 const film = `<figure class="paddle" data-viewer>
