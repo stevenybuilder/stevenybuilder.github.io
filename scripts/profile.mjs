@@ -8,7 +8,6 @@ const contact = `<a href="mailto:stevenybusiness@gmail.com">Email</a><a href="${
 export function header(nav, report) {
   const links = [['home','Home'],['research','Research'],['work','Work']];
   return `<header class="mast">
-    <a class="handle" href="/" aria-label="Steven Yang, home"><span>stevenybuilder</span></a>
     <nav aria-label="Main">${links.map(([slug,label])=>`<a href="${slug==='home'?'/':'/'+slug+'/'}" ${nav===slug?'aria-current="page"':''}>${label}</a>`).join('')}</nav>
     <a class="github" href="${gh}" aria-label="GitHub profile">GitHub</a>
 ${report?'':`<button class="theme" type="button" aria-label="Change color theme" hidden>
@@ -20,7 +19,7 @@ export const footer = `<footer class="foot"><span>© 2026 Steven Yang</span><nav
 
 const projects = [
   ['car','BADAS 3.0','Autonomous driving','driving-rl','driving-rl',
-    'I fine-tuned the V-JEPA video encoder with GRPO and LoRA, raising open-loop PDMS by <strong>8.5 points</strong> on 3,397 held-out NAVSIM scenes. <a href="https://stevenybuilder.github.io/driving-rl/#gpu">Batched CUDA scoring</a> sped up training rounds&nbsp;<strong>12.4×</strong>.',
+    'I fine-tuned the V-JEPA video encoder with GRPO and LoRA, raising open-loop PDMS by <strong>8.5</strong>&nbsp;points on 3,397 held-out NAVSIM scenes. <a href="https://stevenybuilder.github.io/driving-rl/#gpu">Batched CUDA scoring</a> sped up training rounds&nbsp;<strong>12.4×</strong>.',
     'I modified BADAS to update its trajectory only when a different maneuver ranked first. On 210 WorldEngine development scenes with reactive traffic, closed-loop PDMS rose 70% versus replanning every 0.5 seconds.'],
   ['flow','PhysicsNeMo','Computational fluid dynamics','latent-grid-cfd','fluid-dynamics-wm',
     'My <a href="https://github.com/stevenybuilder/fluid-dynamics-wm">3D latent grid</a> reduced temperature error by <strong>46%</strong> versus a UNet and <strong>67%</strong> versus a tuned Transolver across 192 held-out server rooms.',

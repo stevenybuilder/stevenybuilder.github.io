@@ -15,6 +15,8 @@ try {
     const response=await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:24000});
     assert(response.ok()||path==='/404.html');
     assert.equal(await page.locator('h1').count(),1);
+    assert.equal(await page.locator('.mast .handle').count(),0);
+    assert.equal(await page.locator('.mast .github').getAttribute('href'),'https://github.com/stevenybuilder');
     assert.equal(await page.locator('.map').count(),0);
     if(path==='/') await page.waitForSelector('.planet canvas.ready');
     for (const width of [1440,1101,1024,850,768,681,680,390,320]){

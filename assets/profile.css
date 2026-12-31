@@ -14,12 +14,12 @@
 .portfolio :focus-visible { outline:2px solid var(--link); outline-offset:4px }
 .portfolio .skip:not(:focus) { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap }
 .mast,.foot,.portfolio main { width:min(900px,calc(100% - 80px)); margin-inline:auto }
-.mast,.foot,.mast nav,.foot nav,.handle { display:flex; align-items:center }
+.mast,.foot,.mast nav,.foot nav { display:flex; align-items:center }
 .mast,.foot { font:15px/1.45 var(--body); color:var(--dim); gap:24px }
 .mast { min-height:78px; border-bottom:1px solid var(--edge) }
 .mast nav,.foot nav { gap:25px }
 .mast a,.foot a { text-decoration:none }
-.mast .handle { margin-right:auto; gap:9px; color:var(--bright); font-weight:600; font-size:17px; letter-spacing:-.4px }
+.mast nav { margin-right:auto }
 .mast [aria-current] { color:var(--bright); font-weight:600 }
 .theme { border:none; background:transparent; padding:0; margin:0; font:inherit; color:inherit; cursor:pointer }
 .theme:hover { color:var(--bright) }
@@ -74,7 +74,7 @@
 @media(max-width:680px){
   .mast,.foot,.portfolio main { width:calc(100% - 40px) }
   .mast { flex-wrap:wrap; padding:16px 0 13px; gap:12px 19px }
-  .mast nav { order:5; width:100%; gap:0; justify-content:space-between }
+  .mast nav { gap:16px }
   .foot { flex-direction:column-reverse; gap:13px; font-size:14px; margin-top:48px }
   .foot nav { gap:17px }
   .portfolio { font-size:16px }
@@ -112,7 +112,6 @@
 }
 @media (max-width:680px){
   .mast { gap:12px 14px; font-size:14px }
-  .mast .handle { font-size:16px }
   .entry .paper { font-size:16px }
   .entry .paper a { white-space:normal }
   .entry .paper b { white-space:normal }
@@ -176,8 +175,8 @@
 .theme::before { content:""; border:1px solid currentColor; border-radius:99px; position:absolute; inset:5px 0; opacity:.35 }
 .theme:hover::before { opacity:1 }
 .portfolio .project-title h3 a,.portfolio .entry h3 a { color:var(--link) }
-.portfolio .project-row strong,.portfolio .entry strong { color:var(--sun) }
-[data-theme=light] .portfolio .project-row strong,[data-theme=light] .portfolio .entry strong {color:var(--ice)}
+.portfolio .project-row strong { color:var(--sun) }
+[data-theme=light] .portfolio .project-row strong,.portfolio .entry strong { color:var(--ice) }
 .portfolio .paper b { color:var(--dim) }
 .portfolio .entry p,.portfolio .project-row p { max-width:72ch }
 .portfolio section>h2 { border-bottom-color:color-mix(in srgb,var(--link) 35%,var(--edge)) }
@@ -197,8 +196,8 @@
   .studies dd { margin-bottom:12px }
 }
 @media(max-width:680px){
-  .portfolio .mast { padding:9px 0; gap:3px 14px }
-  .portfolio .mast nav { justify-content:flex-start; gap:26px }
+  .portfolio .mast { padding:9px 0; gap:10px; min-height:64px; flex-wrap:nowrap }
+  .portfolio .mast nav { gap:clamp(12px,5vw,26px) }
   .portfolio .mast nav a { min-height:44px; display:grid; align-items:center; font-size:16px }
   .portfolio .mast .github { display:none }
   .portfolio .project-title .source { padding:10px 0 10px 12px; margin-block:-10px }
@@ -219,7 +218,7 @@
   .portfolio::before { opacity:.65 }
 }
 @media(max-width:680px) {
-  .charts .dipper { top:1px; right:85px; width:78px; transform:rotate(8deg) }
+  .charts .dipper { display:none }
   .portfolio .intro::before { inset:0 -14px auto auto; width:36%; height:140px; mask-image:radial-gradient(ellipse at center,black 42%,transparent 75%) }
 }
 
@@ -240,7 +239,7 @@
 .reading { margin:14px 0 22px; font-size:15px }
 .numbers { display:grid; grid-template-columns:repeat(3,1fr); background:linear-gradient(105deg,color-mix(in srgb,var(--ice) 13%,transparent),color-mix(in srgb,var(--link) 3%,transparent)); margin:15px 0; border-radius:5px }
 .numbers div { display:flex; flex-direction:column-reverse; justify-content:flex-end; padding:19px 8px 18px 22px }
-.numbers dd { font:500 38px/1.16 var(--display); color:var(--sun); letter-spacing:-.04em; margin:0 }
+.numbers dd { font:500 38px/1.16 var(--display); color:var(--ice); letter-spacing:-.04em; margin:0 }
 .numbers dt { color:var(--dim); font-size:14px }
 .publication summary { cursor:pointer; list-style:none; font-size:15px; padding:8px 0 }
 .publication summary::-webkit-details-marker {display:none}
@@ -274,5 +273,3 @@
   .stages {font-size:12px}
 }
 @media(max-width:365px) { .portfolio .with-rover h2 {font-size:23px} }
-
-[data-theme=light] .numbers dd { color:var(--ice) }
