@@ -9,23 +9,32 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Steven Yang — Research notes" href="/feed.xml">
-<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
-<link rel="stylesheet" href="/assets/profile.css?v=5abc4083e3">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='dark'?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="/assets/profile.css?v=8be503a141">
 <script defer src="/assets/earth.js?v=d3751af3b5"></script>
-<script defer src="/assets/site.js?v=b9b0db0fed"></script></head>
+<script defer src="/assets/site.js?v=bc4c31bcf1"></script></head>
 <body class="portfolio home">
 <a class="skip" href="#main">Skip to content</a>
+<div class="charts" aria-hidden="true">
+<svg viewBox="0 0 165 210" class="hunter">
+  <path d="M31 39 86 18 126 53 90 100 113 174 37 191 65 111Z M65 111 77 105 90 100 M126 53 149 41 152 25"/>
+  <g><circle cx="31" cy="39" r="3"/><circle cx="86" cy="18" r="1.6"/><circle cx="126" cy="53" r="2.5"/><circle cx="90" cy="100" r="2"/><circle cx="77" cy="105" r="2"/><circle cx="65" cy="111" r="2"/><circle cx="113" cy="174" r="3"/><circle cx="37" cy="191" r="2.1"/><circle cx="149" cy="41" r="1.5"/><circle cx="152" cy="25" r="1.4"/></g>
+</svg>
+<svg viewBox="0 0 208 150" class="dipper">
+  <path d="M12 118 43 87 82 81 113 63 106 23 191 34 169 78 113 63"/>
+  <g><circle cx="12" cy="118" r="2.2"/><circle cx="43" cy="87" r="2.8"/><circle cx="48" cy="83" r="1"/><circle cx="82" cy="81" r="2"/><circle cx="113" cy="63" r="2.5"/><circle cx="106" cy="23" r="2.5"/><circle cx="191" cy="34" r="3"/><circle cx="169" cy="78" r="2.1"/></g>
+</svg></div>
 <header class="mast">
     <a class="handle" href="/" aria-label="Steven Yang, home"><span>stevenybuilder</span></a>
-    <nav aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/work/" >Work</a><a href="/research/" >Research</a><a href="/writing/" >Writing</a><a href="/about/" >About</a></nav>
+    <nav aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/research/" >Research</a><a href="/work/" >Work</a></nav>
     <a class="github" href="https://github.com/stevenybuilder" aria-label="GitHub profile">GitHub</a>
 <button class="theme" type="button" aria-label="Change color theme" hidden>
     Light</button>
   </header>
 <main id="main"><div class="intro">
   <div><h1>Steven Yang</h1>
-  <p>I’m a computer science grad student at <a href="https://www.cs.columbia.edu/">Columbia University</a>. I train <a href="#r-corl-2026">world models</a> for robots, reconstruct <a href="#cube">3D objects</a> from video and use reinforcement learning to teach <a href="#car">driving policies</a> when to change course.</p>
-  <p class="previous">Previously, I led three teams to build AI agents in <a href="https://venturebeat.com/business/experian-becomes-first-personal-finance-app-integrated-with-google-gemini">Google Gemini</a> using the <a href="https://adk.dev/">Google Agent Development Kit</a> (ADK).</p><nav class="reach" aria-label="Get in touch"><a href="mailto:stevenybusiness@gmail.com">Email</a><a href="https://github.com/stevenybuilder">GitHub</a><a href="https://www.linkedin.com/in/stevenyang99">LinkedIn</a><a href="https://x.com/stevenyangt">X</a></nav></div>
+  <p>I’m a computer science graduate student at Columbia University focused on model training for physical AI. I build <a href="#r-corl-2026">world models</a> for robotics, develop <a href="#cube">computer vision</a> systems for 3D reconstruction and use <a href="#car">reinforcement learning</a> to train autonomous driving policies.</p>
+  <p class="previous">Previously, I led three teams to build AI agents in Google Gemini using the Google Agent Development Kit (<a href="https://adk.dev/">ADK</a>).</p><nav class="reach" aria-label="Get in touch"><a href="mailto:stevenybusiness@gmail.com">Email</a><a href="https://github.com/stevenybuilder">GitHub</a><a href="https://www.linkedin.com/in/stevenyang99">LinkedIn</a><a href="https://x.com/stevenyangt">X</a></nav></div>
   <figure class="planet">
   <canvas width="760" height="760" role="slider" tabindex="0" aria-label="Rotate Earth, central longitude" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="-78" aria-describedby="earth-help"></canvas>
   <span class="skip" id="earth-help">Drag the globe or use the left and right arrow keys.</span>
@@ -35,7 +44,25 @@
   <figcaption>Drag to rotate</figcaption>
 </figure>
 </div>
-<section><h2>Selected projects</h2>
+<section class="with-rover"><h2>Selected projects</h2><button class="rover" aria-label="Deploy the rover’s sampling arm" aria-pressed="false" title="Deploy the sampling arm" type="button">
+<svg viewBox="0 0 122 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true">
+  <path opacity=".48" d="M1 46h5m4 0h4m4 0h4m4 0h5m3 0h4m4 0h4"/>
+  <g class="chassis">
+    <path d="M53 42l9-10 12 10 8-10 11 10M80 26V10m3 16V10M55 26l-9-12m9 12V9"/>
+    <path fill="var(--bg)" d="M72 5h19v7H72zM44 22h51l-6 11H55z"/>
+    <path fill="currentColor" d="M48 22h26v5H51zM78 24h13v4H78z"/>
+    <circle cx="86" cy="8.5" r="1.9" stroke="var(--sun)"/>
+    <path d="M55 12l9-3q-2 10-9 3" fill="currentColor"/>
+    <g class="boom">
+      <path d="M89 30l9-13 14 2" stroke-width="3"/><circle cx="98" cy="17" r="2.3" fill="var(--bg)"/>
+      <path d="M119 15h-6l-2 4 2 4h6"/>
+    </g>
+    <circle cx="89" cy="30" r="2.5" fill="var(--bg)"/>
+    <path d="M48 41h51" stroke-width="2"/>
+    <g fill="var(--bg)" stroke-width="2"><circle cx="53" cy="41" r="6"/><circle cx="74" cy="41" r="6"/><circle cx="93" cy="41" r="6"/></g>
+    <path d="M51 41h4m17 0h4m15 0h4" stroke-width="3"/>
+  </g>
+</svg></button>
     <article class="project-row car" id="car">
       <div><div class="project-title"><h3><a href="https://stevenybuilder.github.io/driving-rl/">BADAS 3.0<span aria-hidden="true"> ↗</span></a></h3><span>Autonomous driving</span>
         <a class="source" aria-label="BADAS 3.0 source code on GitHub" href="https://github.com/stevenybuilder/driving-rl">Code</a></div>
@@ -43,7 +70,7 @@
       </div>
     </article>
     <article class="project-row flow" id="flow">
-      <div><div class="project-title"><h3><a href="https://stevenybuilder.github.io/latent-grid-cfd/">PhysicsNeMo<span aria-hidden="true"> ↗</span></a></h3><span>Fluid simulation</span>
+      <div><div class="project-title"><h3><a href="https://stevenybuilder.github.io/latent-grid-cfd/">PhysicsNeMo<span aria-hidden="true"> ↗</span></a></h3><span>Computational fluid dynamics</span>
         <a class="source" aria-label="PhysicsNeMo source code on GitHub" href="https://github.com/stevenybuilder/fluid-dynamics-wm">Code</a></div>
         <p>My <a href="https://github.com/stevenybuilder/fluid-dynamics-wm">3D latent grid</a> reduced temperature error by <strong>46%</strong> versus a UNet and <strong>67%</strong> versus a tuned Transolver across 192 held-out server rooms.</p>
       </div>
@@ -66,12 +93,7 @@
     <h3 class="paper"><b>NeurIPS 2026</b> · <a href="https://github.com/stevenybuilder/jepa_steering">Second-Read Divergence</a><span>Long-Context Foundation Models</span></h3>
     <p>JEPA-WM selected different actions despite identical next-state predictions. I traced the divergence to a second read of the action history and recovered all <strong>200 reference plans</strong> by editing both reads.</p>
   </article></section>
-<section><h2>More research</h2><article class="entry" id="r-changing-a-robot-s-mind"><h3><a href="/pick-it-up/">Instruction following in π0.5</a></h3>
-  <p>Replacing image-token states in late transformer layers restored task completion in <strong>18 of 20</strong> LIBERO trials with conflicting instructions, compared with 0 of 20 for early layers.</p></article>
-  <article class="entry"><h3><a href="https://github.com/stevenybuilder/memory-maze-rl">Memory Maze RL</a></h3>
-  <p>I trained a navigation policy that pairs visual features with observations 16 steps later. I compared it against an LSTM with the same visual encoder architecture using asynchronous PPO across 96 environments.</p></article>
-  <article class="entry"><h3><a href="https://github.com/stevenybuilder/jepa_physics">Steering motion in V-JEPA 2</a></h3>
-  <p>I isolated which video tokens control motion forecasts. The best late-layer intervention reduced directional error from <strong>92.1° to 11.3°</strong>.</p></article></section>
+
 <section><h2>Experience</h2>
 <article class="entry"><h3>ML Engineering Lead <span class="org">· <a href="https://faculty.sites.uci.edu/starklab/">Stark Lab</a>, UC Irvine</span></h3>
 <p>I led five researchers using Python and CUDA to analyze terabytes of fMRI data. We modeled how activity in the hippocampus changes during spatial navigation.</p></article>

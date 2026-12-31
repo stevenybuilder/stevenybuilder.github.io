@@ -32,3 +32,11 @@ if (theme) {
     syncTheme();
   };
 }
+
+document.querySelectorAll('.rover').forEach(button => {
+  button.addEventListener('click', () => {
+    const deployed = button.getAttribute('aria-pressed') === 'true';
+    button.setAttribute('aria-pressed', String(!deployed));
+    button.title = deployed ? 'Deploy the sampling arm' : 'Retract the sampling arm';
+  });
+});

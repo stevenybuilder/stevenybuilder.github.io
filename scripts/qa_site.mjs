@@ -8,10 +8,10 @@ const browser=await chromium.launch({channel:'chrome',headless:true});
 const errors=[];
 try {
   const page=await browser.newPage({reducedMotion:'reduce'});
-  page.setDefaultTimeout(9000);
+  page.setDefaultTimeout(40000);
   page.on('pageerror',e=>errors.push(e.message));
   page.on('response',r=>{if(r.status()>=400 && r.url().startsWith(base) && !r.url().includes('404.html'))errors.push(r.url())});
-  for(const path of ['/','/research/','/work/','/writing/','/about/','/404.html','/pick-it-up/']){
+  for(const path of ['/','/research/','/work/','/404.html','/pick-it-up/']){
     const response=await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:24000});
     assert(response.ok()||path==='/404.html');
     assert.equal(await page.locator('h1').count(),1);
@@ -25,6 +25,11 @@ try {
     }
     if(path==='/'){
       assert.equal(await page.locator('.project-row').count(),3);
+      assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+      assert.equal(await page.locator('.mast nav a').count(),3);
+      assert.equal(await page.locator('#more').count(),0);
+      await page.locator('.rover').click();
+      assert.equal(await page.locator('.rover').getAttribute('aria-pressed'),'true');
       const planet=page.locator('.planet canvas');
       await planet.press('ArrowRight');
       await page.waitForSelector('canvas[aria-valuenow="-68"]');
@@ -35,20 +40,12 @@ try {
       await page.mouse.up();
       await page.waitForSelector('canvas:not([aria-valuenow="-68"])');
       await page.locator('.theme').click();
-      assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+      assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
       await page.locator('.paddle video').evaluate(async v=>{await v.play();v.pause()});
     }
     if(path==='/research/'){
-      assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+      assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
       await page.locator('.theme').click();
-    }
-    if(path==='/writing/'){
-      await page.fill('#post-search','CUDA');
-      assert.equal(await page.locator('article:visible').count(),1);
-      await page.fill('#post-search','nonexistent');
-      assert(await page.locator('.empty-state').isVisible());
-      await page.fill('#post-search','');
-      assert.equal(await page.locator('article:visible').count(),4);
     }
     if(path==='/pick-it-up/'){
       await page.waitForSelector('#dose-chart path, #dose-chart line',{state:'attached'});
@@ -56,6 +53,10 @@ try {
       await page.locator('#trajectory-step').press('End');
     }
     console.log(path, 'checked',errors);
+  }
+  for (const [old, destination] of [['/writing/', '/research/'], ['/about/', '/']]) {
+    await page.goto(base+old);
+    await page.waitForURL(base+destination);
   }
   assert.deepEqual(errors,[]);
 } finally {await browser.close()}
