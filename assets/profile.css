@@ -151,20 +151,25 @@
   .reach { margin-top:12px; gap:6px 17px }
   .portfolio::before { background-size:460px auto,auto; opacity:.8 }
 }
-.with-rover { position:relative }
-.rover { position:absolute; right:0; top:-3px; width:118px; height:48px; appearance:none; color:var(--dim); padding:0; background:none; border:0; cursor:pointer }
-.rover svg { width:100%; display:block; position:absolute; bottom:0 }
+.rover { position:absolute; right:0; top:0; width:min(54%,460px); aspect-ratio:480/86; min-height:44px; appearance:none; border:0; padding:0; color:var(--link); background:none; cursor:pointer; touch-action:manipulation }
+.rover svg { display:block; width:100%; position:absolute; bottom:0 }
+.rover:disabled { cursor:default; opacity:1 }
+.rover:focus:not(:focus-visible) { outline:none }
+.rover .relay { color:var(--ice) }
+.rover .relay[data-pending] { color:var(--dim); opacity:.64 }
+.rover .relay[data-pending] .lamp { opacity:0 }
+.rover .lamp { filter:drop-shadow(0 0 3px var(--sun)) }
 .rover .boom { transform-origin:89px 30px }
-.rover:hover,.rover:focus-visible,.rover[aria-pressed=true] { color:var(--link) }
-.rover[aria-pressed=true] .boom { transform:rotate(53deg) }
-.rover[aria-pressed=true] .chassis { transform:translateX(-10px) }
-@media(prefers-reduced-motion:no-preference){
-  .rover .boom { transition:transform 1.2s ease-in-out }
-  .rover .chassis { transition:transform .8s ease }
-  .rover:hover:not([aria-pressed=true]) .chassis { transform:translateX(-4px) }
+.portfolio .with-rover { display:grid; grid-template-columns:1fr auto; padding:0 }
+.with-rover>h2 { grid-row:1; grid-column:1/-1; align-self:end }
+.with-rover>.rover { position:relative; grid-row:1; grid-column:1/-1; justify-self:end; align-self:end }
+.with-rover>article,.with-rover>figure { grid-column:1/-1; min-width:0 }
+.with-rover>.paddle { width:100% }
+@media(max-width:620px) {
+  .portfolio .with-rover { display:block }
+  .portfolio .with-rover h2 { border-bottom:0; padding-bottom:0 }
+  .with-rover>.rover { width:100%; display:block; border-bottom:1px solid var(--edge); margin-top:4px }
 }
-@media(max-width:550px) { .rover { width:86px; top:-7px } .with-rover h2 { line-height:26px } }
-@media(max-width:365px) { .rover { width:66px } .portfolio .with-rover h2 { font-size:21px } }
 
 .portfolio { background:linear-gradient(155deg,#203f62,transparent 540px) no-repeat,var(--bg); line-height:1.64 }
 [data-theme=light] .portfolio { background:radial-gradient(ellipse 660px 430px at 78% 52px,#afcee9a8,transparent),linear-gradient(#e6f1fc,transparent 540px),var(--bg) }
@@ -172,7 +177,8 @@
 .theme::before { content:""; border:1px solid currentColor; border-radius:99px; position:absolute; inset:5px 0; opacity:.35 }
 .theme:hover::before { opacity:1 }
 .portfolio .project-title h3 a,.portfolio .entry h3 a { color:var(--link) }
-.portfolio .project-row strong,.portfolio .entry strong { color:var(--ice) }
+.portfolio .project-row strong,.portfolio .entry strong { color:var(--sun) }
+[data-theme=light] .portfolio .project-row strong,[data-theme=light] .portfolio .entry strong {color:var(--ice)}
 .portfolio .paper b { color:var(--dim) }
 .portfolio .entry p,.portfolio .project-row p { max-width:72ch }
 .portfolio section>h2 { border-bottom-color:color-mix(in srgb,var(--link) 35%,var(--edge)) }
@@ -235,7 +241,7 @@
 .reading { margin:14px 0 22px; font-size:15px }
 .numbers { display:grid; grid-template-columns:repeat(3,1fr); background:linear-gradient(105deg,color-mix(in srgb,var(--ice) 13%,transparent),color-mix(in srgb,var(--link) 3%,transparent)); margin:15px 0; border-radius:5px }
 .numbers div { display:flex; flex-direction:column-reverse; justify-content:flex-end; padding:19px 8px 18px 22px }
-.numbers dd { font:500 38px/1.16 var(--display); color:var(--ice); letter-spacing:-.04em; margin:0 }
+.numbers dd { font:500 38px/1.16 var(--display); color:var(--sun); letter-spacing:-.04em; margin:0 }
 .numbers dt { color:var(--dim); font-size:14px }
 .publication summary { cursor:pointer; list-style:none; font-size:15px; padding:8px 0 }
 .publication summary::-webkit-details-marker {display:none}
@@ -267,6 +273,7 @@
   .numbers dd {font-size:clamp(23px,6.2vw,30px)}
   .numbers dt {font-size:12px; line-height:1.35}
   .stages {font-size:12px}
-  .with-rover .rover {top:-8px}
 }
 @media(max-width:365px) { .portfolio .with-rover h2 {font-size:23px} }
+
+[data-theme=light] .numbers dd { color:var(--ice) }

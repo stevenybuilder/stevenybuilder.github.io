@@ -36,7 +36,7 @@ function page(title,description,body,route='',nav=''){
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Steven Yang — Research notes" href="/feed.xml">
-${report?'<link rel="stylesheet" href="/assets/site.css">':`<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='dark'?'dark':'light'}catch{}</script>`}
+${report?'<link rel="stylesheet" href="/assets/site.css">':`<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch{}</script>`}
 <link rel="stylesheet" href="/assets/profile.css?v=${styles}">
 ${nav==='home'?`<script defer src="/assets/earth.js?v=${globe}"></script>`:''}
 <script defer src="/assets/site.js"></script></head>

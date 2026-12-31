@@ -33,10 +33,30 @@ export const earth = `<figure class="planet">
   <figcaption>Drag to rotate</figcaption>
 </figure>`;
 
-// Rover wheels sit on the heading rule. The boom pivots at the chassis joint.
-export const rover = `<button class="rover" aria-label="Deploy the rover’s sampling arm" aria-pressed="false" title="Deploy the sampling arm" type="button">
-<svg viewBox="0 0 122 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true">
-  <path opacity=".48" d="M1 46h5m4 0h4m4 0h4m4 0h5m3 0h4m4 0h4"/>
+// The rover stops below each relay. Coordinates are shared by the drawing and animation.
+const relays = [[117,28,-23],[267,13,16],[420,24,-16]];
+export const rover = `<button class="rover" aria-label="Replay satellite connections" title="Replay satellite connections" type="button">
+<svg viewBox="0 0 480 86" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true">
+  <defs>
+    <g id="relay-unit">
+      <path d="M-17-4h11v8h-11z M6-4h11v8H6z" fill="currentColor" fill-opacity=".19"/>
+      <path d="M-17 0h34M-11-4v8M11-4v8" stroke-width=".75"/>
+      <rect x="-4" y="-5" width="8" height="10" rx="1" fill="var(--bg)"/>
+      <path d="M-3 7q3 4 6 0M0 8v3"/>
+    </g>
+  </defs>
+  <path d="M117 28Q190 3 267 13T420 24" opacity=".3" stroke-width=".9" stroke-dasharray="2 6"/>
+  ${relays.map(([x,y,angle],i)=>`<g class="relay" data-x="${x}" data-y="${y}">
+${i===0?'':`<path class="link" d="${i===1?'M117 28Q190 3 267 13':'M267 13Q344 23 420 24'}" pathLength="1" stroke-dasharray="1" stroke-width="1" opacity=".68"/>`}
+    <g transform="translate(${x} ${y}) rotate(${angle})">
+      <use href="#relay-unit"/>
+      <circle class="ping" r="12" opacity="0" stroke-width="1"/>
+      <circle class="lamp" r="1.9" stroke="none" fill="var(--sun)"/>
+    </g>
+  </g>`).join('')}
+  <path class="beam" stroke="var(--sun)" stroke-dasharray="2 3" opacity="0"/>
+  <path class="trail" d="M0 84H415" stroke-dasharray="3 6" opacity=".24"/>
+  <g class="vehicle" transform="translate(383 47.6) scale(.8)">
   <g class="chassis">
     <path d="M53 42l9-10 12 10 8-10 11 10M80 26V10m3 16V10M55 26l-9-12m9 12V9"/>
     <path fill="var(--bg)" d="M72 5h19v7H72zM44 22h51l-6 11H55z"/>
@@ -50,6 +70,7 @@ export const rover = `<button class="rover" aria-label="Deploy the rover’s sam
     <circle cx="89" cy="30" r="2.5" fill="var(--bg)"/>
     <path d="M48 41h51" stroke-width="2"/>
     <g fill="var(--bg)" stroke-width="2"><circle cx="53" cy="41" r="6"/><circle cx="74" cy="41" r="6"/><circle cx="93" cy="41" r="6"/></g>
-    <path d="M51 41h4m17 0h4m15 0h4" stroke-width="3"/>
+    ${[53,74,93].map(x=>`<path class="hub" data-x="${x}" d="M${x-3} 41h6" stroke-width="2.4"/>`).join('')}
+  </g>
   </g>
 </svg></button>`;

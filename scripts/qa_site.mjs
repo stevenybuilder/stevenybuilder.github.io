@@ -25,11 +25,12 @@ try {
     }
     if(path==='/'){
       assert.equal(await page.locator('.project-row').count(),3);
-      assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+      assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
       assert.equal(await page.locator('.mast nav a').count(),3);
       assert.equal(await page.locator('#more').count(),0);
-      await page.locator('.rover').click();
-      assert.equal(await page.locator('.rover').getAttribute('aria-pressed'),'true');
+      assert.equal(await page.locator('.relay').count(),3);
+      assert.equal(await page.locator('.relay[data-pending]').count(),0);
+      assert.equal(await page.locator('.rover').isDisabled(),true);
       const planet=page.locator('.planet canvas');
       await planet.press('ArrowRight');
       await page.waitForSelector('canvas[aria-valuenow="-68"]');
@@ -40,11 +41,11 @@ try {
       await page.mouse.up();
       await page.waitForSelector('canvas:not([aria-valuenow="-68"])');
       await page.locator('.theme').click();
-      assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+      assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
       await page.locator('.paddle video').evaluate(async v=>{await v.play();v.pause()});
     }
     if(path==='/research/'){
-      assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+      assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
       await page.locator('.theme').click();
     }
     if(path==='/pick-it-up/'){
@@ -58,5 +59,28 @@ try {
     await page.goto(base+old);
     await page.waitForURL(base+destination);
   }
+  await Promise.all([390,1360].map(async width=>{
+    const scene=await browser.newPage({viewport:{width,height:880},reducedMotion:'no-preference',hasTouch:width===390});
+    scene.on('pageerror',e=>errors.push(e.message));
+    await scene.goto(base+'/',{waitUntil:'domcontentloaded'});
+    const control=scene.locator('.rover');
+    const trigger=()=>width===390?control.tap():control.click();
+    const position=()=>scene.locator('.vehicle').getAttribute('transform');
+    await scene.waitForFunction(()=>document.querySelectorAll('.relay[data-pending]').length===2);
+    await trigger();
+    assert.equal(await control.getAttribute('aria-label'),'Resume rover');
+    const paused=await position();
+    await scene.waitForTimeout(300);
+    assert.equal(await position(),paused);
+    await trigger();
+    await scene.waitForFunction(()=>document.querySelectorAll('.relay[data-pending]').length===1);
+    await scene.waitForSelector('.rover[aria-label="Replay satellite connections"]');
+    assert.equal(await scene.locator('.relay[data-pending]').count(),0);
+    assert.notEqual(await position(),paused);
+    await trigger();
+    assert.equal(await scene.locator('.relay[data-pending]').count(),3);
+    console.log(width,'satellite links, pause and replay passed');
+    await scene.close();
+  }));
   assert.deepEqual(errors,[]);
 } finally {await browser.close()}

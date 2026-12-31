@@ -20,13 +20,13 @@ export const footer = `<footer class="foot"><span>© 2026 Steven Yang</span><nav
 
 const projects = [
   ['car','BADAS 3.0','Autonomous driving','driving-rl','driving-rl',
-    'I fine-tuned the V-JEPA video encoder with GRPO and LoRA, raising open-loop PDMS by <strong>8.5 points</strong> on 3,397 held-out NAVSIM scenes. <a href="https://stevenybuilder.github.io/driving-rl/#gpu">Batched CUDA scoring</a> sped up training rounds <strong>12.4×</strong>.',
+    'I fine-tuned the V-JEPA video encoder with GRPO and LoRA, raising open-loop PDMS by <strong>8.5 points</strong> on 3,397 held-out NAVSIM scenes. <a href="https://stevenybuilder.github.io/driving-rl/#gpu">Batched CUDA scoring</a> sped up training rounds&nbsp;<strong>12.4×</strong>.',
     'I modified BADAS to update its trajectory only when a different maneuver ranked first. On 210 WorldEngine development scenes with reactive traffic, closed-loop PDMS rose 70% versus replanning every 0.5 seconds.'],
   ['flow','PhysicsNeMo','Computational fluid dynamics','latent-grid-cfd','fluid-dynamics-wm',
     'My <a href="https://github.com/stevenybuilder/fluid-dynamics-wm">3D latent grid</a> reduced temperature error by <strong>46%</strong> versus a UNet and <strong>67%</strong> versus a tuned Transolver across 192 held-out server rooms.',
     'At the same training budget, mean absolute error fell from 0.421 °C to 0.229 °C. The grid beat the UNet in 191 of 192 rooms.'],
   ['cube','VGGT-1B','3D reconstruction','rgb-to-3d-asset','rgb-to-3d-asset',
-    'Adapting VGGT’s camera pose head for object tracking raised rotation accuracy within 30° <strong>from 68.9% to 82.7%</strong> on <a href="https://stevenybuilder.github.io/rgb-to-3d-asset/#rotation">held-out HO-Cap video</a>.',
+    'Adapting VGGT’s camera pose head for object tracking raised rotation accuracy within 30° from <strong>68.9%</strong> to <strong>82.7%</strong> on <a href="https://stevenybuilder.github.io/rgb-to-3d-asset/#rotation">held-out HO-Cap video</a>.',
     `I fine-tuned the tracker on 857 simulated clips. On HOT3D, tracking accuracy rose from 62.8% to 71.0%. In the reconstruction model, distilling the image encoder reduced its size by 71%, from 609 MB to 175 MB. <a href="${gh}/vggt-object-tracking/tree/main/train">Tracking code</a>`]
 ];
 

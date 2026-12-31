@@ -34,11 +34,73 @@ if (theme) {
 }
 
 document.querySelectorAll('.rover').forEach(button => {
-  button.addEventListener('click', () => {
-    const deployed = button.getAttribute('aria-pressed') === 'true';
-    button.setAttribute('aria-pressed', String(!deployed));
-    button.title = deployed ? 'Deploy the sampling arm' : 'Retract the sampling arm';
-  });
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const rover = button.querySelector('.vehicle');
+  const beam = button.querySelector('.beam');
+  const hubs = button.querySelectorAll('.hub');
+  const stops = [...button.querySelectorAll('.relay')].map(node => ({
+    node, x:+node.dataset.x, y:+node.dataset.y,
+    ping:node.querySelector('.ping'), link:node.querySelector('.link')
+  }));
+  // Each leg ends with a short uplink, then a signal travels across the arc.
+  const leg = 3100, duration = leg*stops.length;
+  let time=0, previous=0, frame=0, visible=false, paused=false;
+  const ramp = t => Math.max(0,Math.min(1,t));
+  const ease = t => t*t*(3-2*t);
+  function draw(){
+    let x=12;
+    beam.setAttribute('opacity',0);
+    for (const [i,stop] of stops.entries()){
+      const t=time-i*leg;
+      const travel=ease(ramp(t/1880));
+      const endpoint=stop.x-37;
+      x+=(endpoint-x)*travel;
+      const progress=ramp((t-1890)/530);
+      if(progress>0 && progress<1){
+        beam.setAttribute('d', 'M'+(x+9)+' 53 L'+stop.x+' '+(stop.y+5));
+        beam.setAttribute('opacity',Math.sin(progress*Math.PI));
+      }
+      const pulse=ramp((t-2150)/900);
+      stop.node.toggleAttribute('data-pending',t<2150);
+      stop.ping.setAttribute('r',6+22*pulse);
+      stop.ping.setAttribute('opacity',Math.sin(pulse*Math.PI)*.65);
+      if(stop.link)stop.link.setAttribute('stroke-dashoffset',1-ramp((t-2150)/780));
+    }
+    rover.setAttribute('transform','translate('+x+' 47.6) scale(.8)');
+    button.querySelector('.trail').setAttribute('d','M0 84H'+(x+33));
+    for(const hub of hubs) hub.setAttribute('transform','rotate('+(x*180/(Math.PI*4.8))+' '+hub.dataset.x+' 41)');
+    button.querySelector('.boom').style.transform='rotate('+(-26*Math.sin(Math.PI*ramp((time%leg-1660)/1330)))+'deg)';
+  }
+  function tick(now){
+    if(previous)time=Math.min(duration,time+Math.min(80,now-previous));
+    previous=now;
+    draw();
+    if(time<duration)frame=requestAnimationFrame(tick);
+    else sync();
+  }
+  function sync(){
+    cancelAnimationFrame(frame);
+    previous=0;
+    button.disabled=motion.matches;
+    if(motion.matches)time=duration;
+    const label=motion.matches?'Three connected satellites':(time>=duration?'Replay satellite connections':paused?'Resume rover':'Pause rover');
+    button.title=label;
+    button.setAttribute('aria-label',label);
+    draw();
+    if(visible && !paused && time<duration && !document.hidden)frame=requestAnimationFrame(tick);
+  }
+  button.onclick=()=>{
+    if(time>=duration){ time=0; paused=false; }
+    else paused=!paused;
+    sync();
+  };
+  motion.addEventListener('change',sync);
+  document.addEventListener('visibilitychange',sync);
+  new IntersectionObserver(([entry])=>{
+    visible=entry.intersectionRatio>=.45;
+    sync();
+  },{threshold:[0,.45]}).observe(button);
+  sync();
 });
 
 // Show the recorded views in sync. No new inference runs in the browser.

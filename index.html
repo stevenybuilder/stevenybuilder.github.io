@@ -9,10 +9,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Steven Yang — Research notes" href="/feed.xml">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='dark'?'dark':'light'}catch{}</script>
-<link rel="stylesheet" href="/assets/profile.css?v=2fd460c16e">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch{}</script>
+<link rel="stylesheet" href="/assets/profile.css?v=4c255993ff">
 <script defer src="/assets/earth.js?v=d3751af3b5"></script>
-<script defer src="/assets/site.js?v=1cf8ca3bba"></script></head>
+<script defer src="/assets/site.js?v=b392bf9fbb"></script></head>
 <body class="portfolio home">
 <a class="skip" href="#main">Skip to content</a>
 <div class="charts" aria-hidden="true">
@@ -44,9 +44,42 @@
   <figcaption>Drag to rotate</figcaption>
 </figure>
 </div>
-<section class="with-rover"><h2>Selected projects</h2><button class="rover" aria-label="Deploy the rover’s sampling arm" aria-pressed="false" title="Deploy the sampling arm" type="button">
-<svg viewBox="0 0 122 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true">
-  <path opacity=".48" d="M1 46h5m4 0h4m4 0h4m4 0h5m3 0h4m4 0h4"/>
+<section class="with-rover"><h2>Selected projects</h2><button class="rover" aria-label="Replay satellite connections" title="Replay satellite connections" type="button">
+<svg viewBox="0 0 480 86" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true">
+  <defs>
+    <g id="relay-unit">
+      <path d="M-17-4h11v8h-11z M6-4h11v8H6z" fill="currentColor" fill-opacity=".19"/>
+      <path d="M-17 0h34M-11-4v8M11-4v8" stroke-width=".75"/>
+      <rect x="-4" y="-5" width="8" height="10" rx="1" fill="var(--bg)"/>
+      <path d="M-3 7q3 4 6 0M0 8v3"/>
+    </g>
+  </defs>
+  <path d="M117 28Q190 3 267 13T420 24" opacity=".3" stroke-width=".9" stroke-dasharray="2 6"/>
+  <g class="relay" data-x="117" data-y="28">
+
+    <g transform="translate(117 28) rotate(-23)">
+      <use href="#relay-unit"/>
+      <circle class="ping" r="12" opacity="0" stroke-width="1"/>
+      <circle class="lamp" r="1.9" stroke="none" fill="var(--sun)"/>
+    </g>
+  </g><g class="relay" data-x="267" data-y="13">
+<path class="link" d="M117 28Q190 3 267 13" pathLength="1" stroke-dasharray="1" stroke-width="1" opacity=".68"/>
+    <g transform="translate(267 13) rotate(16)">
+      <use href="#relay-unit"/>
+      <circle class="ping" r="12" opacity="0" stroke-width="1"/>
+      <circle class="lamp" r="1.9" stroke="none" fill="var(--sun)"/>
+    </g>
+  </g><g class="relay" data-x="420" data-y="24">
+<path class="link" d="M267 13Q344 23 420 24" pathLength="1" stroke-dasharray="1" stroke-width="1" opacity=".68"/>
+    <g transform="translate(420 24) rotate(-16)">
+      <use href="#relay-unit"/>
+      <circle class="ping" r="12" opacity="0" stroke-width="1"/>
+      <circle class="lamp" r="1.9" stroke="none" fill="var(--sun)"/>
+    </g>
+  </g>
+  <path class="beam" stroke="var(--sun)" stroke-dasharray="2 3" opacity="0"/>
+  <path class="trail" d="M0 84H415" stroke-dasharray="3 6" opacity=".24"/>
+  <g class="vehicle" transform="translate(383 47.6) scale(.8)">
   <g class="chassis">
     <path d="M53 42l9-10 12 10 8-10 11 10M80 26V10m3 16V10M55 26l-9-12m9 12V9"/>
     <path fill="var(--bg)" d="M72 5h19v7H72zM44 22h51l-6 11H55z"/>
@@ -60,13 +93,14 @@
     <circle cx="89" cy="30" r="2.5" fill="var(--bg)"/>
     <path d="M48 41h51" stroke-width="2"/>
     <g fill="var(--bg)" stroke-width="2"><circle cx="53" cy="41" r="6"/><circle cx="74" cy="41" r="6"/><circle cx="93" cy="41" r="6"/></g>
-    <path d="M51 41h4m17 0h4m15 0h4" stroke-width="3"/>
+    <path class="hub" data-x="53" d="M50 41h6" stroke-width="2.4"/><path class="hub" data-x="74" d="M71 41h6" stroke-width="2.4"/><path class="hub" data-x="93" d="M90 41h6" stroke-width="2.4"/>
+  </g>
   </g>
 </svg></button>
     <article class="project-row car" id="car">
       <div><div class="project-title"><h3><a href="https://stevenybuilder.github.io/driving-rl/">BADAS 3.0<span aria-hidden="true"> ↗</span></a></h3><span>Autonomous driving</span>
         <a class="source" aria-label="BADAS 3.0 source code on GitHub" href="https://github.com/stevenybuilder/driving-rl">Code</a></div>
-        <p>I fine-tuned the V-JEPA video encoder with GRPO and LoRA, raising open-loop PDMS by <strong>8.5 points</strong> on 3,397 held-out NAVSIM scenes. <a href="https://stevenybuilder.github.io/driving-rl/#gpu">Batched CUDA scoring</a> sped up training rounds <strong>12.4×</strong>.</p>
+        <p>I fine-tuned the V-JEPA video encoder with GRPO and LoRA, raising open-loop PDMS by <strong>8.5 points</strong> on 3,397 held-out NAVSIM scenes. <a href="https://stevenybuilder.github.io/driving-rl/#gpu">Batched CUDA scoring</a> sped up training rounds&nbsp;<strong>12.4×</strong>.</p>
       </div>
     </article>
     <article class="project-row flow" id="flow">
@@ -78,7 +112,7 @@
     <article class="project-row cube" id="cube">
       <div><div class="project-title"><h3><a href="https://stevenybuilder.github.io/rgb-to-3d-asset/">VGGT-1B<span aria-hidden="true"> ↗</span></a></h3><span>3D reconstruction</span>
         <a class="source" aria-label="VGGT-1B source code on GitHub" href="https://github.com/stevenybuilder/rgb-to-3d-asset">Code</a></div>
-        <p>Adapting VGGT’s camera pose head for object tracking raised rotation accuracy within 30° <strong>from 68.9% to 82.7%</strong> on <a href="https://stevenybuilder.github.io/rgb-to-3d-asset/#rotation">held-out HO-Cap video</a>.</p>
+        <p>Adapting VGGT’s camera pose head for object tracking raised rotation accuracy within 30° from <strong>68.9%</strong> to <strong>82.7%</strong> on <a href="https://stevenybuilder.github.io/rgb-to-3d-asset/#rotation">held-out HO-Cap video</a>.</p>
       </div>
     </article><figure class="paddle" data-viewer>
   <figcaption><b>From video to a 3D mesh</b><a href="https://stevenybuilder.github.io/rgb-to-3d-asset/#gallery">Full study ↗</a></figcaption>
