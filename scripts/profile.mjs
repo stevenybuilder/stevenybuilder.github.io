@@ -61,16 +61,16 @@ const papers = [
   </article>`).join('');
 
 const more = `<article class="entry" id="r-changing-a-robot-s-mind"><h3><a href="/pick-it-up/">Instruction following in π0.5</a></h3>
-  <p>Replacing image-token states in late transformer layers restored task completion in <strong>18 of 20</strong> LIBERO trials with conflicting instructions, compared with 0 of 20 for early layers.</p></article>
+  <p>Replacing image-token states in late transformer layers restored task completion in 18 of 20 LIBERO trials with conflicting instructions, compared with 0 of 20 for early layers.</p></article>
   <article class="entry"><h3><a href="${gh}/memory-maze-rl">Memory Maze RL</a></h3>
   <p>I trained a world model to predict what an agent would see 16 steps ahead. Fast weights reduced prediction error by <strong>12–14%</strong> against full attention. I also tested the memory in a <a href="${gh}/memory-maze-rl#navigation-policy">PPO navigation policy</a> across 96 environments.</p></article>
   <article class="entry"><h3><a href="${gh}/jepa_physics">Steering motion in V-JEPA 2</a></h3>
-  <p>I isolated which video tokens control motion forecasts. The best late-layer intervention reduced directional error from <strong>92.1° to 11.3°</strong>.</p></article>`;
+  <p>I isolated which video tokens control motion forecasts. The best late-layer intervention reduced directional error from 92.1° to 11.3°.</p></article>`;
 
 const awards = `<ul class="awards">
   <li><b>Google DeepMind Hackathon</b> · Best Use of DigitalOcean for <a href="${gh}/ai-meeting-autopilot">AI Meeting Autopilot</a></li>
-  <li><b>AI Valley Robotics &amp; Hardware Hackathon</b> · Best Use of Convex for an ESP32 project</li>
-  <li><b>Intuit AI/ML Hackathon</b> · Second place at NY Tech Week</li>
+  <li><b>AI Valley Robotics &amp; Hardware Hackathon</b> · Convex Challenge Winner — Built a vision-guided ESP32 robotic arm to dispense medication</li>
+  <li><b>Intuit AI/ML Hackathon</b> · Used Markov chains to predict loan defaults and placed 2nd on the hidden test set.</li>
 </ul>`;
 
 const film = `<figure class="paddle" data-viewer>

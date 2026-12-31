@@ -157,7 +157,7 @@
 .rover .relay[data-pending] { color:var(--dim); opacity:.64 }
 .rover .relay[data-pending] .lamp { opacity:0 }
 .rover .lamp { filter:drop-shadow(0 0 3px var(--sun)) }
-.rover .boom { transform-origin:89px 30px }
+.rover .exhaust { filter:drop-shadow(0 0 2px #45cfff99) }
 .portfolio .with-rover { display:grid; grid-template-columns:1fr auto; padding:0 }
 .with-rover>h2 { grid-row:1; grid-column:1/-1; align-self:end }
 .with-rover>.rover { position:relative; grid-row:1; grid-column:1/-1; justify-self:end; align-self:end }
@@ -175,8 +175,8 @@
 .theme::before { content:""; border:1px solid currentColor; border-radius:99px; position:absolute; inset:5px 0; opacity:.35 }
 .theme:hover::before { opacity:1 }
 .portfolio .project-title h3 a,.portfolio .entry h3 a { color:var(--link) }
-.portfolio .project-row strong { color:var(--sun) }
-[data-theme=light] .portfolio .project-row strong,.portfolio .entry strong { color:var(--ice) }
+.portfolio .project-row strong,.portfolio .entry strong { color:var(--sun) }
+[data-theme=light] .portfolio .project-row strong,[data-theme=light] .portfolio .entry strong { color:var(--ice) }
 .portfolio .paper b { color:var(--dim) }
 .portfolio .entry p,.portfolio .project-row p { max-width:72ch }
 .portfolio section>h2 { border-bottom-color:color-mix(in srgb,var(--link) 35%,var(--edge)) }

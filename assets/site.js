@@ -37,7 +37,9 @@ document.querySelectorAll('.rover').forEach(button => {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const rover = button.querySelector('.vehicle');
   const beam = button.querySelector('.beam');
-  const hubs = button.querySelectorAll('.hub');
+  const hull=rover.querySelector('.hull'), jets=rover.querySelector('.exhaust');
+  const arm=rover.querySelector('.reach-arm'), elbow=rover.querySelector('.elbow');
+  const claw=rover.querySelector('.pincer');
   const stops = [...button.querySelectorAll('.relay')].map(node => ({
     node, x:+node.dataset.x, y:+node.dataset.y,
     ping:node.querySelector('.ping'), link:node.querySelector('.link')
@@ -50,16 +52,17 @@ document.querySelectorAll('.rover').forEach(button => {
   const ramp = t => Math.max(0,Math.min(1,t));
   const ease = t => t*t*(3-2*t);
   function draw(){
-    let x=12;
+    let x=28;
+    const target=stops[Math.min(stops.length-1,Math.floor(time/leg))];
     beam.setAttribute('opacity',0);
     for (const [i,stop] of stops.entries()){
       const t=time-i*leg;
       const travel=ease(ramp(t/1880));
-      const endpoint=stop.x-37;
+      const endpoint=stop.x-30;
       x+=(endpoint-x)*travel;
       const progress=ramp((t-1890)/530);
       if(progress>0 && progress<1){
-        beam.setAttribute('d', 'M'+(x+9)+' 53 L'+stop.x+' '+(stop.y+5));
+        beam.setAttribute('d', 'M'+(x+6)+' 47 L'+stop.x+' '+(stop.y+4));
         beam.setAttribute('opacity',Math.sin(progress*Math.PI));
       }
       const pulse=ramp((t-2150)/900);
@@ -68,10 +71,29 @@ document.querySelectorAll('.rover').forEach(button => {
       stop.ping.setAttribute('opacity',Math.sin(pulse*Math.PI)*.65);
       if(stop.link)stop.link.setAttribute('stroke-dashoffset',1-ramp((t-2150)/780));
     }
-    rover.setAttribute('transform','translate('+x+' 47.6) scale(.8)');
-    button.querySelector('.trail').setAttribute('d','M0 84H'+(x+33));
-    for(const hub of hubs) hub.setAttribute('transform','rotate('+(x*180/(Math.PI*4.8))+' '+hub.dataset.x+' 41)');
-    button.querySelector('.boom').style.transform='rotate('+(-26*Math.sin(Math.PI*ramp((Math.min(time,duration)%leg-1660)/1330)))+'deg)';
+    // Lift and bank during acceleration. Keep the chassis steady during docking.
+    const phase=time%leg;
+    const flight=Math.sin(Math.PI*ramp(phase/1880));
+    const bank=7*Math.sin(2*Math.PI*ramp(phase/1880));
+    const y=55-7*flight;
+    rover.setAttribute('transform','translate('+x+' '+y+')');
+    hull.setAttribute('transform','rotate('+bank+')');
+    const thrust=.5+flight*(.68+.09*Math.sin(time/44));
+    jets.setAttribute('transform','translate(0 10) scale(1 '+thrust+') translate(0 -10)');
+
+    // Solve the two links of the arm so the gripper reaches the same point on
+    // every relay without stretching the forearm during the approach.
+    const dock=ease(ramp((phase-1470)/510))*ease(ramp((2970-phase)/510));
+    const wristX=32-2*dock;
+    const wristY=-1+(target.y+19-y+1)*dock;
+    const dx=wristX-12, dy=wristY-2;
+    const distance=Math.hypot(dx,dy);
+    const bend=Math.sqrt(Math.max(0,16*16-distance*distance/4))/distance;
+    const jointX=12+dx/2-dy*bend, jointY=2+dy/2+dx*bend;
+    arm.setAttribute('d','M12 2L'+jointX+' '+jointY+' '+wristX+' '+wristY);
+    elbow.setAttribute('cx',jointX);
+    elbow.setAttribute('cy',jointY);
+    claw.setAttribute('transform','translate('+wristX+' '+wristY+') rotate('+(42*(1-dock))+')');
   }
   function tick(now){
     if(previous)time=Math.min(duration,time+Math.min(80,now-previous));

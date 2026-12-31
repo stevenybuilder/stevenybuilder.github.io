@@ -34,10 +34,14 @@ export const earth = `<figure class="planet">
 </figure>`;
 
 // The rover stops below each relay. Coordinates are shared by the drawing and animation.
-const relays = [[117,28,-23],[267,13,16],[420,24,-16]];
+const relays = [[117,28,-23],[267,17,16],[420,24,-16]];
 export const rover = `<button class="rover" aria-label="Replay satellite connections" title="Replay satellite connections" type="button">
 <svg viewBox="0 0 480 86" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true">
   <defs>
+    <linearGradient id="ion" x2="0" y2="1">
+      <stop stop-color="#f4ffff"/><stop offset=".38" stop-color="#76e0ff"/>
+      <stop offset="1" stop-color="#379bff" stop-opacity="0"/>
+    </linearGradient>
     <g id="relay-unit">
       <path d="M-17-4h11v8h-11z M6-4h11v8H6z" fill="currentColor" fill-opacity=".19"/>
       <path d="M-17 0h34M-11-4v8M11-4v8" stroke-width=".75"/>
@@ -45,9 +49,9 @@ export const rover = `<button class="rover" aria-label="Replay satellite connect
       <path d="M-3 7q3 4 6 0M0 8v3"/>
     </g>
   </defs>
-  <path d="M117 28Q190 3 267 13T420 24" opacity=".3" stroke-width=".9" stroke-dasharray="2 6"/>
+  <path d="M117 28Q190 7 267 17T420 24" opacity=".3" stroke-width=".9" stroke-dasharray="2 6"/>
   ${relays.map(([x,y,angle],i)=>`<g class="relay" data-x="${x}" data-y="${y}">
-${i===0?'':`<path class="link" d="${i===1?'M117 28Q190 3 267 13':'M267 13Q344 23 420 24'}" pathLength="1" stroke-dasharray="1" stroke-width="1" opacity=".68"/>`}
+${i===0?'':`<path class="link" d="${i===1?'M117 28Q190 7 267 17':'M267 17Q344 27 420 24'}" pathLength="1" stroke-dasharray="1" stroke-width="1" opacity=".68"/>`}
     <g transform="translate(${x} ${y}) rotate(${angle})">
       <use href="#relay-unit"/>
       <circle class="ping" r="12" opacity="0" stroke-width="1"/>
@@ -55,22 +59,40 @@ ${i===0?'':`<path class="link" d="${i===1?'M117 28Q190 3 267 13':'M267 13Q344 23
     </g>
   </g>`).join('')}
   <path class="beam" stroke="var(--sun)" stroke-dasharray="2 3" opacity="0"/>
-  <path class="trail" d="M0 84H415" stroke-dasharray="3 6" opacity=".24"/>
-  <g class="vehicle" transform="translate(383 47.6) scale(.8)">
-  <g class="chassis">
-    <path d="M53 42l9-10 12 10 8-10 11 10M80 26V10m3 16V10M55 26l-9-12m9 12V9"/>
-    <path fill="var(--bg)" d="M72 5h19v7H72zM44 22h51l-6 11H55z"/>
-    <path fill="currentColor" d="M48 22h26v5H51zM78 24h13v4H78z"/>
-    <circle cx="86" cy="8.5" r="1.9" stroke="var(--sun)"/>
-    <path d="M55 12l9-3q-2 10-9 3" fill="currentColor"/>
-    <g class="boom">
-      <path d="M89 30l9-13 14 2" stroke-width="3"/><circle cx="98" cy="17" r="2.3" fill="var(--bg)"/>
-      <path d="M119 15h-6l-2 4 2 4h6"/>
+  <g class="vehicle" transform="translate(28 55)">
+    <g class="hull" stroke="#172e48" stroke-width="1.15">
+      <g class="exhaust" stroke="none" fill="url(#ion)">
+        <path d="M-18 10Q-16 20-14 25Q-11 20-10 10Z M10 10Q12 20 14 25Q17 20 18 10Z"/>
+        <path fill="#dffbff" d="M-16 10l2 8 2-8M12 10l2 8 2-8"/>
+      </g>
+      <path fill="#456887" d="M-10-7h20v20l-5 4H-4l-6-4z"/>
+      <path fill="#a8c1d6" d="M-10 1H9l-1 11-5 3h-7l-5-3z"/>
+      <path fill="#edf6fe" d="M-7 1H7L6 11H-6z"/>
+      <path stroke="#315372" d="M-3 6h6m-6 2h4"/>
+      <path stroke="#aaceeb" d="M-10-12l-5-10"/>
+      <circle cx="-15" cy="-22" r="1.9" fill="#ffd28d" stroke="none"/>
+      <g fill="#aac5d9">
+        <path d="M-18 11l1-6h6l1 6zM10 11l1-6h6l1 6z"/>
+        <rect x="-18" y="-5" width="8" height="12" rx="3"/>
+        <rect x="10" y="-5" width="8" height="12" rx="3"/>
+      </g>
+      <path d="M-17-1h6M11-1h6" stroke="#ffb563" stroke-width="3"/>
+      <path d="M-13-5Q-14-18-4-19H5Q15-18 14-6L11 0Q0 4-11 0Z" fill="#deecf7"/>
+      <path d="M-11-10Q-9-14-5-14H9Q14-13 14-8V-6Q13-1 8-1H-4Q-10-1-11-6Z" fill="#0b2239"/>
+      <path d="M-7-16H3" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="5" cy="-8" r="5" fill="#174363" stroke="#8cdcfe"/>
+      <circle cx="6" cy="-8" r="2.7" fill="#77e7f4"/>
+      <circle cx="7" cy="-9" r="1.2" fill="white" stroke="none"/>
+      <path d="M-7-8h2m1 0h2" stroke="#ffce79" stroke-width="2"/>
     </g>
-    <circle cx="89" cy="30" r="2.5" fill="var(--bg)"/>
-    <path d="M48 41h51" stroke-width="2"/>
-    <g fill="var(--bg)" stroke-width="2"><circle cx="53" cy="41" r="6"/><circle cx="74" cy="41" r="6"/><circle cx="93" cy="41" r="6"/></g>
-    ${[53,74,93].map(x=>`<path class="hub" data-x="${x}" d="M${x-3} 41h6" stroke-width="2.4"/>`).join('')}
-  </g>
+    <g class="arm" stroke-linecap="round">
+      <path class="reach-arm" d="M12 2L24 8 36-2" stroke="#87a7c6" stroke-width="3.4"/>
+      <circle cx="12" cy="2" r="3.6" fill="#284863" stroke="#d2e6f5"/>
+      <circle class="elbow" cx="24" cy="8" r="2.7" fill="#ffc58a" stroke="#254361"/>
+      <g class="pincer" transform="translate(36 -2)">
+        <path d="M0 0l-4-4 1-4M0 0l4-4-1-4" stroke-width="2" stroke="currentColor"/>
+        <circle r="1.6" fill="#c1e1fc" stroke="none"/>
+      </g>
+    </g>
   </g>
 </svg></button>`;
