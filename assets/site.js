@@ -40,3 +40,66 @@ document.querySelectorAll('.rover').forEach(button => {
     button.title = deployed ? 'Deploy the sampling arm' : 'Retract the sampling arm';
   });
 });
+
+// Show the recorded views in sync. No new inference runs in the browser.
+const viewer = $('[data-viewer]');
+if(viewer){
+  const video = viewer.querySelector('video');
+  const seek = viewer.querySelector('input');
+  const play = viewer.querySelector('.play');
+  const objects = viewer.querySelectorAll('[data-clip]');
+  const copy = {
+    taco_strainer:'Eight views from a head-mounted camera. The strainer’s shape error was 0.79% of its diameter, one of the best results across 56 TACO clips.',
+    taco_eraser:'The hand hides most of the eraser. Its shape error was 3.44% of its diameter, close to the TACO median of 3.33%.',
+    hocap_bottle:'I used this reconstructed bottle as a template to track its pose in HO-Cap video. Watch the label as the bottle turns.'
+  };
+  video.controls = false;
+  viewer.querySelector('.playback').hidden = false;
+  let touched = false;
+  const start = () => video.play().catch(()=>{play.textContent='Play'});
+  const pause = () => { touched=true; video.pause() };
+  const toggle = () => { touched=true; video.paused ? start() : video.pause() };
+  play.onclick = toggle;
+  video.onclick = toggle;
+  video.onplay = () => play.textContent='Pause';
+  video.onpause = () => play.textContent='Play';
+  function showTime(){
+    const t = video.currentTime;
+    seek.value = video.duration ? 1000*t/video.duration : 0;
+    viewer.querySelector('.time').textContent=t.toFixed(1)+' s';
+  }
+  video.ontimeupdate = showTime;
+  seek.oninput = () => {
+    pause();
+    if(video.duration) { video.currentTime=Number(seek.value)/1000*(video.duration-.025); showTime(); }
+  };
+  for(const btn of objects) btn.onclick=()=>{
+    if(btn.getAttribute('aria-pressed')==='true') return;
+    touched = true;
+    for(const other of objects) other.setAttribute('aria-pressed',String(other===btn));
+    const name=btn.dataset.clip;
+    const base='/assets/media/reconstruction/'+name;
+    video.poster=base+'.jpg';
+    video.src=base+'.mp4';
+    viewer.querySelector('.observation').textContent=copy[name];
+    showTime();
+    start();
+  };
+  let dragging;
+  video.onpointerdown = e=>{
+    if(!e.isPrimary) return;
+    dragging=e.clientX;video.setPointerCapture(e.pointerId);
+  };
+  video.onpointermove = e=>{
+    if(dragging==null||Math.abs(e.clientX-dragging)<5||!video.duration)return;
+    pause();
+    const rect=video.getBoundingClientRect();
+    video.currentTime=Math.min(1,Math.max(0,(e.clientX-rect.left)/rect.width))*(video.duration-.025);
+    video.onclick=null;
+  };
+  video.onlostpointercapture=()=>{dragging=null;setTimeout(()=>{video.onclick=toggle},100)};
+  new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting) video.pause();
+    else if(!touched&&!matchMedia('(prefers-reduced-motion: reduce)').matches) start();
+  },{threshold:.35}).observe(video);
+}

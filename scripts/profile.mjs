@@ -40,15 +40,26 @@ function selected(extended=false) {
     </article>`).join('');
 }
 
-const papers = `
-  <article class="entry" id="r-corl-2026">
-    <h3 class="paper"><b>CoRL 2026</b> · <a href="https://github.com/corl2026-memory/corl2026-memory.github.io/blob/main/papers/051.pdf">MemJEPA</a><span>Memory for Robot Foundation Models</span></h3>
-    <p>I trained a recurrent world model to predict the robot’s state under occlusion. Planning success rose from <strong>13% to 78%</strong> across reaching, pushing and navigation.</p>
-  </article>
-  <article class="entry" id="r-neurips-2026">
-    <h3 class="paper"><b>NeurIPS 2026</b> · <a href="${gh}/jepa_steering">Second-Read Divergence</a><span>Long-Context Foundation Models</span></h3>
-    <p>JEPA-WM selected different actions despite identical next-state predictions. I traced the divergence to a second read of the action history and recovered all <strong>200 reference plans</strong> by editing both reads.</p>
-  </article>`;
+const results = items => `<dl class="numbers">${items.map(([n,label])=>`<div><dt>${label}</dt><dd>${n}</dd></div>`).join('')}</dl>`;
+const papers = [
+  ['r-corl-2026','CoRL 2026','MemJEPA','Memory for Robot Foundation Models','https://github.com/corl2026-memory/corl2026-memory.github.io/blob/main/papers/051.pdf',
+    'I trained a recurrent world model to keep track of a robot when it disappears from view. Under occlusion, the planner succeeded in 78% of trials, up from 13% without memory.',
+    [['6×','average success rate'],['53%','less time to replan'],['300','plans per decision']],
+    'I masked the robot in the input video and left it visible in the prediction targets. The planner used a single memory state to score 300 possible action sequences. That cut replanning time from 277 to 130 ms on an RTX 4090. I evaluated reaching, pushing and navigation.'],
+  ['r-neurips-2026','NeurIPS 2026','Second-Read Divergence','Long-Context Foundation Models',gh+'/jepa_steering',
+    'Why would a planner choose a different action if its prediction stayed the same? I traced the change to a second read of the action history. Editing both reads recovered all 200 reference plans.',
+    [['5','world models'],['6','tasks'],['200/200','plans recovered']],
+    'I held the predicted next state fixed and changed which earlier actions the planner could read. A second access to those actions let the intervention affect the plan. I repeated the comparison with both reads controlled.']
+].map(([id,venue,title,topic,url,description,stats,method])=>`
+  <article class="publication" id="${id}">
+    <div class="conference">${venue}</div>
+    <div><h3><a href="${url}">${title}</a></h3>
+    <div class="topic">${topic}</div>
+    <p>${description}</p>
+    <div class="reading"><a href="${url}">${url.endsWith('pdf')?'Paper PDF':'Code and results'} ↗</a></div>
+    ${results(stats)}
+    <details><summary>How it works</summary><p>${method}</p></details></div>
+  </article>`).join('');
 
 const more = `<article class="entry" id="r-changing-a-robot-s-mind"><h3><a href="/pick-it-up/">Instruction following in π0.5</a></h3>
   <p>Replacing image-token states in late transformer layers restored task completion in <strong>18 of 20</strong> LIBERO trials with conflicting instructions, compared with 0 of 20 for early layers.</p></article>
@@ -63,9 +74,21 @@ const awards = `<ul class="awards">
   <li><b>Intuit AI/ML Hackathon</b> · Second place at NY Tech Week</li>
 </ul>`;
 
-const film = `<figure class="paddle">
-  <video width="720" height="240" controls muted playsinline loop preload="none" poster="/assets/media/paddle.jpg" src="/assets/media/paddle.mp4" aria-label="A hand turns a paddle, alongside the hand and object masks and reconstructed mesh"></video>
-  <figcaption>RGB video · Hand and object masks · Textured mesh <a href="${site}/rgb-to-3d-asset/#gallery">See the gallery ↗</a></figcaption>
+const film = `<figure class="paddle" data-viewer>
+  <figcaption><b>From video to a 3D mesh</b><a href="${site}/rgb-to-3d-asset/#gallery">Full study ↗</a></figcaption>
+  <div class="objects" role="group" aria-label="Choose a reconstruction">
+    <button type="button" data-clip="taco_strainer" aria-pressed="true">Strainer</button>
+    <button type="button" data-clip="taco_eraser" aria-pressed="false">Eraser</button>
+    <button type="button" data-clip="hocap_bottle" aria-pressed="false">Bottle</button>
+  </div>
+  <div class="viewer">
+    <video width="720" height="240" controls muted playsinline loop preload="metadata" poster="/assets/media/reconstruction/taco_strainer.jpg" src="/assets/media/reconstruction/taco_strainer.mp4" aria-label="Source video, object masks and rendered 3D reconstruction"></video>
+  </div>
+  <div class="stages" aria-hidden="true"><span>RGB input</span><span>Segmentation</span><span>3D mesh</span></div>
+  <div class="playback" hidden><button type="button" class="play">Play</button>
+  <input aria-label="Scrub through the video and mesh turntable" min="0" max="1000" step="1" value="0" type="range">
+  <span class="time">0.0 s</span></div>
+  <p class="observation" aria-live="polite">Eight views from a head-mounted camera. The strainer’s shape error was 0.79% of its diameter, one of the best results across 56 TACO clips.</p>
 </figure>`;
 
 const home = `<div class="intro">

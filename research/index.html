@@ -10,9 +10,9 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Steven Yang — Research notes" href="/feed.xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='dark'?'dark':'light'}catch{}</script>
-<link rel="stylesheet" href="/assets/profile.css?v=8be503a141">
+<link rel="stylesheet" href="/assets/profile.css?v=2fd460c16e">
 
-<script defer src="/assets/site.js?v=bc4c31bcf1"></script></head>
+<script defer src="/assets/site.js?v=1cf8ca3bba"></script></head>
 <body class="portfolio research">
 <a class="skip" href="#main">Skip to content</a>
 <div class="charts" aria-hidden="true">
@@ -34,13 +34,23 @@
 <main id="main"><h1>Research</h1>
 <p>I study how memory and visual representations affect planning in robot policies and predictive world models.</p>
 <section><h2>Papers</h2>
-  <article class="entry" id="r-corl-2026">
-    <h3 class="paper"><b>CoRL 2026</b> · <a href="https://github.com/corl2026-memory/corl2026-memory.github.io/blob/main/papers/051.pdf">MemJEPA</a><span>Memory for Robot Foundation Models</span></h3>
-    <p>I trained a recurrent world model to predict the robot’s state under occlusion. Planning success rose from <strong>13% to 78%</strong> across reaching, pushing and navigation.</p>
+  <article class="publication" id="r-corl-2026">
+    <div class="conference">CoRL 2026</div>
+    <div><h3><a href="https://github.com/corl2026-memory/corl2026-memory.github.io/blob/main/papers/051.pdf">MemJEPA</a></h3>
+    <div class="topic">Memory for Robot Foundation Models</div>
+    <p>I trained a recurrent world model to keep track of a robot when it disappears from view. Under occlusion, the planner succeeded in 78% of trials, up from 13% without memory.</p>
+    <div class="reading"><a href="https://github.com/corl2026-memory/corl2026-memory.github.io/blob/main/papers/051.pdf">Paper PDF ↗</a></div>
+    <dl class="numbers"><div><dt>average success rate</dt><dd>6×</dd></div><div><dt>less time to replan</dt><dd>53%</dd></div><div><dt>plans per decision</dt><dd>300</dd></div></dl>
+    <details><summary>How it works</summary><p>I masked the robot in the input video and left it visible in the prediction targets. The planner used a single memory state to score 300 possible action sequences. That cut replanning time from 277 to 130 ms on an RTX 4090. I evaluated reaching, pushing and navigation.</p></details></div>
   </article>
-  <article class="entry" id="r-neurips-2026">
-    <h3 class="paper"><b>NeurIPS 2026</b> · <a href="https://github.com/stevenybuilder/jepa_steering">Second-Read Divergence</a><span>Long-Context Foundation Models</span></h3>
-    <p>JEPA-WM selected different actions despite identical next-state predictions. I traced the divergence to a second read of the action history and recovered all <strong>200 reference plans</strong> by editing both reads.</p>
+  <article class="publication" id="r-neurips-2026">
+    <div class="conference">NeurIPS 2026</div>
+    <div><h3><a href="https://github.com/stevenybuilder/jepa_steering">Second-Read Divergence</a></h3>
+    <div class="topic">Long-Context Foundation Models</div>
+    <p>Why would a planner choose a different action if its prediction stayed the same? I traced the change to a second read of the action history. Editing both reads recovered all 200 reference plans.</p>
+    <div class="reading"><a href="https://github.com/stevenybuilder/jepa_steering">Code and results ↗</a></div>
+    <dl class="numbers"><div><dt>world models</dt><dd>5</dd></div><div><dt>tasks</dt><dd>6</dd></div><div><dt>plans recovered</dt><dd>200/200</dd></div></dl>
+    <details><summary>How it works</summary><p>I held the predicted next state fixed and changed which earlier actions the planner could read. A second access to those actions let the intervention affect the plan. I repeated the comparison with both reads controlled.</p></details></div>
   </article></section>
 <section class="with-rover"><h2>Selected projects</h2><button class="rover" aria-label="Deploy the rover’s sampling arm" aria-pressed="false" title="Deploy the sampling arm" type="button">
 <svg viewBox="0 0 122 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true">
