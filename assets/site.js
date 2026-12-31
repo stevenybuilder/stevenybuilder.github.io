@@ -44,14 +44,13 @@ document.querySelectorAll('.rover').forEach(button => {
   }));
   // Each leg ends with a short uplink, then a signal travels across the arc.
   const leg = 3100, duration = leg*stops.length;
-  const returnStart = duration + 850, cycle = returnStart + 4200;
   let time=motion.matches ? duration : 0;
-  let previous=0, frame=0, visible=false, paused=motion.matches;
+  let previous=0, frame=0, visible=false, paused=true;
+  let waiting=!motion.matches, hoveredAt=-Infinity;
   const ramp = t => Math.max(0,Math.min(1,t));
   const ease = t => t*t*(3-2*t);
   function draw(){
     let x=12;
-    const returning=ease(ramp((time-returnStart)/(cycle-returnStart)));
     beam.setAttribute('opacity',0);
     for (const [i,stop] of stops.entries()){
       const t=time-i*leg;
@@ -64,21 +63,19 @@ document.querySelectorAll('.rover').forEach(button => {
         beam.setAttribute('opacity',Math.sin(progress*Math.PI));
       }
       const pulse=ramp((t-2150)/900);
-      stop.node.toggleAttribute('data-pending',t<2150 || returning>.97);
+      stop.node.toggleAttribute('data-pending',t<2150);
       stop.ping.setAttribute('r',6+22*pulse);
       stop.ping.setAttribute('opacity',Math.sin(pulse*Math.PI)*.65);
-      if(stop.link)stop.link.setAttribute('stroke-dashoffset',1-ramp((t-2150)/780)+returning);
+      if(stop.link)stop.link.setAttribute('stroke-dashoffset',1-ramp((t-2150)/780));
     }
-    // Back up along the same track, winding the links down before the next pass.
-    x+=(12-x)*returning;
     rover.setAttribute('transform','translate('+x+' 47.6) scale(.8)');
     button.querySelector('.trail').setAttribute('d','M0 84H'+(x+33));
     for(const hub of hubs) hub.setAttribute('transform','rotate('+(x*180/(Math.PI*4.8))+' '+hub.dataset.x+' 41)');
     button.querySelector('.boom').style.transform='rotate('+(-26*Math.sin(Math.PI*ramp((Math.min(time,duration)%leg-1660)/1330)))+'deg)';
   }
   function tick(now){
-    if(previous)time=(time+Math.min(80,now-previous))%cycle;
-    if(motion.matches && time>=duration){ time=duration; paused=true; sync(); return; }
+    if(previous)time=Math.min(duration,time+Math.min(80,now-previous));
+    if(time===duration){ paused=true; sync(); return; }
     previous=now;
     draw();
     frame=requestAnimationFrame(tick);
@@ -86,20 +83,40 @@ document.querySelectorAll('.rover').forEach(button => {
   function sync(){
     cancelAnimationFrame(frame);
     previous=0;
-    const label=motion.matches && time>=duration?'Play rover once':paused?'Resume rover':'Pause rover';
+    const label=waiting?'Start rover':time===duration?(motion.matches?'Play rover once':'Replay satellite connections'):paused?'Resume rover':'Pause rover';
     button.title=label;
     button.setAttribute('aria-label',label);
     draw();
     if(visible && !paused && !document.hidden)frame=requestAnimationFrame(tick);
   }
-  button.onclick=()=>{
-    if(motion.matches && time>=duration){ time=0; paused=false; }
-    else paused=!paused;
+  // The first trigger consumes autoplay. Visibility changes only resume an unfinished pass.
+  function start(){
+    waiting=false;
+    clearTimeout(timer);
+    if(time===duration)time=0;
+    paused=false;
     sync();
+  }
+  const timer=setTimeout(()=>{if(waiting)start()},Math.max(0,5000-performance.now()));
+  button.addEventListener('pointerenter',event=>{
+    if(waiting && event.pointerType==='mouse'){
+      hoveredAt=performance.now();
+      start();
+    }
+  });
+  button.onclick=()=>{
+    // A mouse click immediately following hover should leave the rover moving.
+    if(performance.now()-hoveredAt<350)return;
+    if(paused)start();
+    else { paused=true; sync(); }
   };
   motion.addEventListener('change',()=>{
-    paused=motion.matches;
-    time=paused ? duration : 0;
+    if(motion.matches){
+      clearTimeout(timer);
+      waiting=false;
+      paused=true;
+      time=duration;
+    }
     sync();
   });
   document.addEventListener('visibilitychange',sync);

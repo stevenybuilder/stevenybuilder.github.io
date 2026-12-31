@@ -68,6 +68,17 @@ try {
     const control=scene.locator('.rover');
     const trigger=()=>width===390?control.tap():control.click();
     const position=()=>scene.locator('.vehicle').getAttribute('transform');
+    const initial=await position();
+    assert.equal(await control.getAttribute('aria-label'),'Start rover');
+    if(width===1360){
+      await control.hover();
+      assert.equal(await control.getAttribute('aria-label'),'Pause rover');
+    } else {
+      await scene.waitForFunction(()=>performance.now()>=4200);
+      assert.equal(await position(),initial);
+      await scene.waitForSelector('.rover[aria-label="Pause rover"]');
+      assert.ok(await scene.evaluate(()=>performance.now()>=4990));
+    }
     await scene.waitForFunction(()=>document.querySelectorAll('.relay[data-pending]').length===2);
     await trigger();
     assert.equal(await control.getAttribute('aria-label'),'Resume rover');
@@ -78,11 +89,16 @@ try {
     await scene.waitForFunction(()=>document.querySelectorAll('.relay[data-pending]').length===1);
     await scene.waitForFunction(()=>document.querySelectorAll('.relay[data-pending]').length===0);
     assert.notEqual(await position(),paused);
-    const rightEdge=(await scene.locator('.vehicle').boundingBox()).x;
-    await scene.waitForFunction(()=>document.querySelectorAll('.relay[data-pending]').length===3);
-    assert.ok((await scene.locator('.vehicle').boundingBox()).x < rightEdge-150);
-    await scene.waitForFunction(()=>document.querySelectorAll('.relay[data-pending]').length===2);
-    console.log(width,'satellite links, pause, return and second pass verified');
+    await scene.waitForSelector('.rover[aria-label="Replay satellite connections"]');
+    const parked=await position();
+    await scene.mouse.move(0,0);
+    await control.hover();
+    await scene.waitForTimeout(1800);
+    assert.equal(await position(),parked);
+    assert.equal(await control.getAttribute('aria-label'),'Replay satellite connections');
+    await trigger();
+    assert.equal(await scene.locator('.relay[data-pending]').count(),3);
+    console.log(width,'one pass, pause, parked state and manual replay verified');
     await scene.close();
   }));
   assert.deepEqual(errors,[]);
